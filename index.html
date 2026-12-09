@@ -1,0 +1,3111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAYANGI BUMI - Media Pembelajaran Interaktif IPAS Kelas V SD</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito untuk tampilan edukatif ramah anak -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            earthGreen: '#2ecc71',
+            earthGreenDark: '#27ae60',
+            skyBlue: '#3498db',
+            skyBlueDark: '#2980b9',
+            sunYellow: '#f1c40f',
+            sunYellowDark: '#f39c12',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Gaya Dasar & Claymorphism Ramah Anak */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa 0%, #e8f8f5 50%, #fef9e7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #1e293b;
+    }
+
+    h1, h2, h3, h4, .font-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .clay-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      box-shadow: 0 12px 28px -6px rgba(41, 128, 185, 0.14),
+                  inset 0 -5px 0 rgba(0, 0, 0, 0.05),
+                  inset 0 4px 8px rgba(255, 255, 255, 0.9);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .clay-card-hover:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 18px 34px -6px rgba(39, 174, 96, 0.22),
+                  inset 0 -5px 0 rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-3d {
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: all 0.15s ease;
+      position: relative;
+      top: 0;
+      user-select: none;
+    }
+
+    .btn-3d:active {
+      top: 4px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #2ecc71 0%, #27ae60 100%);
+      color: white;
+      box-shadow: 0 6px 0 #1e8449, 0 10px 20px rgba(39, 174, 96, 0.3);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      box-shadow: 0 6px 0 #1f618d, 0 10px 20px rgba(41, 128, 185, 0.3);
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #f1c40f 0%, #f39c12 100%);
+      color: #1e293b;
+      box-shadow: 0 6px 0 #b7950b, 0 10px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #ff6b6b 0%, #ee5253 100%);
+      color: white;
+      box-shadow: 0 6px 0 #b33939, 0 10px 20px rgba(238, 82, 83, 0.3);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #1e293b;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 5px 0 #cbd5e1;
+    }
+
+    /* Animasi Ilustrasi Kartun 3D */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    @keyframes floatCloud {
+      0% { transform: translateX(-15px); }
+      50% { transform: translateX(15px); }
+      100% { transform: translateX(-15px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(46, 204, 113, 0.4)); }
+      50% { transform: scale(1.04); filter: drop-shadow(0 0 22px rgba(52, 152, 219, 0.6)); }
+    }
+
+    @keyframes swayTree {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    .animate-cloud { animation: floatCloud 7s ease-in-out infinite; }
+    .animate-earth { animation: pulseGlow 5s ease-in-out infinite; }
+    .animate-tree { transform-origin: bottom center; animation: swayTree 3.5s ease-in-out infinite; }
+    .page-enter { animation: fadeInScale 0.35s ease-out forwards; }
+
+    /* Bola Bumi 3D CSS + SVG */
+    .earth-3d-sphere {
+      background: radial-gradient(circle at 32% 30%, #6dd5fa 0%, #2980b9 58%, #154360 100%);
+      box-shadow: inset -18px -18px 35px rgba(10, 35, 66, 0.55),
+                  inset 12px 12px 25px rgba(255, 255, 255, 0.45),
+                  0 20px 40px rgba(41, 128, 185, 0.35);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #e8f8f5; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: #2ecc71; border-radius: 10px; border: 2px solid #e8f8f5; }
+    ::-webkit-scrollbar-thumb:hover { background: #27ae60; }
+
+    /* Drag and drop styling */
+    .draggable-item {
+      touch-action: none;
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+    .draggable-item:active { cursor: grabbing; transform: scale(1.1); }
+    .drop-zone-active {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 5px #f1c40f !important;
+    }
+
+    /* CSS Khusus Cetak LKPD */
+    @media print {
+      body * { visibility: hidden; }
+      #lkpd-printable-area, #lkpd-printable-area * { visibility: visible; }
+      #lkpd-printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 10px !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="selection:bg-yellow-200 selection:text-emerald-900">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER NAVIGASI TETAP (Tampil di semua halaman setelah Pembuka)        -->
+  <!-- ===================================================================== -->
+  <header id="main-header" class="hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-emerald-400 shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Identitas Mini & Tombol Beranda -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="navigateTo('splash')" title="Halaman Pembuka" class="btn-3d btn-blue px-3 py-2 text-sm sm:text-base flex items-center gap-1.5">
+          <i class="fas fa-home"></i>
+          <span class="hidden sm:inline">Beranda</span>
+        </button>
+        <button onclick="navigateTo('menu')" title="Menu Utama" class="btn-3d btn-green px-3 py-2 text-sm sm:text-base flex items-center gap-1.5">
+          <i class="fas fa-th-large"></i>
+          <span>Menu Utama</span>
+        </button>
+        <div class="hidden lg:flex items-center gap-2 ml-2 pl-3 border-l-2 border-slate-200">
+          <span class="text-2xl">🌍</span>
+          <div>
+            <div class="font-title text-emerald-700 leading-none text-base">SAYANGI BUMI</div>
+            <div class="text-xs text-slate-500 font-bold">IPAS Kelas V • UPTD SDN 2 Sukamarga</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indikator Progress Belajar Siswa -->
+      <div class="flex items-center gap-2 bg-emerald-50 border-2 border-emerald-200 px-3 py-1.5 rounded-2xl">
+        <i class="fas fa-star text-amber-400 text-lg animate-pulse"></i>
+        <div class="text-xs sm:text-sm font-bold text-emerald-800">
+          Progres: <span id="header-progress-text" class="text-emerald-600 font-extrabold">0%</span>
+        </div>
+        <div class="w-16 sm:w-24 h-3 bg-emerald-200 rounded-full overflow-hidden">
+          <div id="header-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Kontrol Audio Global (Speaker, Pause/Resume, Musik Latar) -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-speak-current" onclick="speakCurrentPage()" title="Bacakan Halaman Ini" class="btn-3d btn-yellow px-3 py-2 text-sm flex items-center gap-1.5">
+          <i class="fas fa-volume-up"></i>
+          <span class="hidden md:inline">Baca Suara</span>
+        </button>
+        <button id="btn-pause-resume" onclick="togglePauseSpeech()" title="Jeda / Lanjutkan Suara" class="btn-3d btn-white px-2.5 py-2 text-sm text-sky-700 hidden">
+          <i class="fas fa-pause"></i>
+        </button>
+        <button id="btn-stop-speech" onclick="stopSpeech()" title="Hentikan Suara" class="btn-3d btn-white px-2.5 py-2 text-sm text-rose-600 hidden">
+          <i class="fas fa-stop"></i>
+        </button>
+        <button id="btn-bgm-toggle" onclick="toggleBGM()" title="Musik Latar Ceria ON/OFF" class="btn-3d btn-white px-3 py-2 text-sm flex items-center gap-1.5 text-emerald-700">
+          <i id="bgm-icon" class="fas fa-music"></i>
+          <span id="bgm-label" class="hidden sm:inline font-bold">Musik: OFF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner Teks Narasi & Fallback jika suara id-ID tidak tersedia -->
+    <div id="narration-bar" class="hidden bg-sky-50 border-t border-sky-200 px-4 py-2 text-xs sm:text-sm text-sky-900">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-start gap-2 flex-1">
+          <span class="bg-sky-500 text-white px-2 py-0.5 rounded-lg font-bold shrink-0"><i class="fas fa-comment-dots mr-1"></i>Narasi:</span>
+          <p id="narration-text-display" class="font-semibold leading-snug"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-retry-voice" onclick="retryLoadVoices()" class="hidden bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-2.5 py-1 rounded-lg text-xs">
+            <i class="fas fa-sync-alt mr-1"></i>Coba Muat Ulang Suara
+          </button>
+          <button onclick="document.getElementById('narration-bar').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 px-1.5">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- KONTAINER UTAMA APLIKASI                                               -->
+  <!-- ===================================================================== -->
+  <main id="app-container" class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+    <!-- Konten halaman dirender secara dinamis oleh JavaScript -->
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PESAN / NOTIFIKASI RAMAH ANAK (PENGGANTI ALERT)                 -->
+  <!-- ===================================================================== -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="clay-card max-w-md w-full p-6 text-center page-enter">
+      <div id="modal-icon" class="text-6xl mb-3">🌟</div>
+      <h3 id="modal-title" class="text-2xl font-title text-emerald-700 mb-2">Hebat!</h3>
+      <p id="modal-message" class="text-slate-600 font-semibold mb-6 leading-relaxed"></p>
+      <button onclick="closeModal()" class="btn-3d btn-green px-8 py-3 text-lg w-full">Oke, Mengerti!</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT UTAMA APLIKASI MPI SAYANGI BUMI                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE APLIKASI & PENYIMPANAN PROGRES (LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = 'mpi_sayangi_bumi_sdn2sukamarga_v1';
+
+    const defaultState = {
+      currentPage: 'splash',
+      activeMateriIndex: 0,
+      activeSimulasiIndex: 0,
+      activePraktikumIndex: 0,
+      activeGameIndex: 0,
+      soundEnabled: true,
+      bgmEnabled: false,
+      progress: {
+        materiRead: [false, false, false, false, false, false, false],
+        simulasiDone: [false, false, false, false],
+        praktikumDone: [false, false, false],
+        gameBestScores: [0, 0, 0],
+        lkpdCompleted: false,
+        evaluasiScore: null
+      },
+      lkpdData: {
+        nama: '',
+        kelas: 'V (Lima)',
+        tanggal: new Date().toISOString().split('T')[0],
+        masalah1: '',
+        masalah2: '',
+        sampahOrganik: '',
+        sampahAnorganik: '',
+        sampahResidu: '',
+        solusi: '',
+        komitmen: ''
+      },
+      praktikumNotes: [
+        { pengamatan: '', refleksi: '' },
+        { pengamatan: '', refleksi: '' },
+        { pengamatan: '', refleksi: '' }
+      ]
+    };
+
+    let appState = JSON.parse(JSON.stringify(defaultState));
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState.progress = { ...defaultState.progress, ...(parsed.progress || {}) };
+          appState.lkpdData = { ...defaultState.lkpdData, ...(parsed.lkpdData || {}) };
+          appState.praktikumNotes = parsed.praktikumNotes || defaultState.praktikumNotes;
+        }
+      } catch (e) {
+        console.warn('Gagal memuat progres lokal:', e);
+      }
+      updateProgressUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          progress: appState.progress,
+          lkpdData: appState.lkpdData,
+          praktikumNotes: appState.praktikumNotes
+        }));
+      } catch (e) {
+        console.warn('Gagal menyimpan progres lokal:', e);
+      }
+      updateProgressUI();
+    }
+
+    function calculateProgressPercentage() {
+      let points = 0;
+      const totalPoints = 16; // 7 materi + 4 simulasi + 3 praktikum + 1 lkpd + 1 evaluasi
+      appState.progress.materiRead.forEach(v => { if (v) points++; });
+      appState.progress.simulasiDone.forEach(v => { if (v) points++; });
+      appState.progress.praktikumDone.forEach(v => { if (v) points++; });
+      if (appState.progress.lkpdCompleted) points++;
+      if (appState.progress.evaluasiScore !== null) points++;
+      return Math.round((points / totalPoints) * 100);
+    }
+
+    function updateProgressUI() {
+      const pct = calculateProgressPercentage();
+      const txtEl = document.getElementById('header-progress-text');
+      const barEl = document.getElementById('header-progress-bar');
+      if (txtEl) txtEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 2. SISTEM AUDIO: WEB SPEECH API (id-ID) & WEB AUDIO API (MUSIK + SFX)
+    // =========================================================================
+    let indonesianVoice = null;
+    let voiceChecked = false;
+    let currentNarrationText = '';
+    let isSpeaking = false;
+    let isPaused = false;
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) {
+        voiceChecked = true;
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        indonesianVoice = voices.find(v => v.lang.toLowerCase().includes('id-id')) ||
+                          voices.find(v => v.lang.toLowerCase().startsWith('id')) ||
+                          null;
+        voiceChecked = true;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function retryLoadVoices() {
+      loadVoices();
+      if (indonesianVoice) {
+        document.getElementById('btn-retry-voice').classList.add('hidden');
+        showModal('Suara Siap!', 'Suara Bahasa Indonesia berhasil dimuat. Sekarang kamu bisa mendengarkan narasi materi!', '🔊');
+        if (currentNarrationText) speakText(currentNarrationText);
+      } else {
+        showModal('Info Suara Perangkat', 'Perangkat atau browser ini belum memiliki paket suara Bahasa Indonesia (id-ID). Kamu tetap dapat membaca teks narasi yang muncul di layar dengan jelas!', '📖');
+      }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      isPaused = false;
+      updateSpeechControls();
+    }
+
+    function togglePauseSpeech() {
+      if (!('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+      } else if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        isPaused = false;
+      }
+      updateSpeechControls();
+    }
+
+    function updateSpeechControls() {
+      const pauseBtn = document.getElementById('btn-pause-resume');
+      const stopBtn = document.getElementById('btn-stop-speech');
+      if (!pauseBtn || !stopBtn) return;
+
+      if (isSpeaking) {
+        pauseBtn.classList.remove('hidden');
+        stopBtn.classList.remove('hidden');
+        pauseBtn.innerHTML = isPaused ? '<i class="fas fa-play"></i>' : '<i class="fas fa-pause"></i>';
+        pauseBtn.title = isPaused ? 'Lanjutkan Suara' : 'Jeda Suara';
+      } else {
+        pauseBtn.classList.add('hidden');
+        stopBtn.classList.add('hidden');
+      }
+    }
+
+    function speakText(text, forceShowBar = true) {
+      currentNarrationText = text;
+      const bar = document.getElementById('narration-bar');
+      const display = document.getElementById('narration-text-display');
+      const retryBtn = document.getElementById('btn-retry-voice');
+
+      if (display) display.textContent = text;
+      if (bar && forceShowBar && appState.currentPage !== 'splash') {
+        bar.classList.remove('hidden');
+      }
+
+      if (!appState.soundEnabled) return;
+
+      stopSpeech();
+
+      if (!('speechSynthesis' in window)) {
+        if (retryBtn) retryBtn.classList.remove('hidden');
+        return;
+      }
+
+      loadVoices();
+      if (!indonesianVoice && voiceChecked && retryBtn) {
+        retryBtn.classList.remove('hidden');
+      } else if (retryBtn) {
+        retryBtn.classList.add('hidden');
+      }
+
+      try {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'id-ID';
+        if (indonesianVoice) {
+          utterance.voice = indonesianVoice;
+        }
+        utterance.rate = 0.96; // Kecepatan ramah anak SD
+        utterance.pitch = 1.08; // Nada ceria
+
+        utterance.onstart = () => {
+          isSpeaking = true;
+          isPaused = false;
+          updateSpeechControls();
+        };
+        utterance.onend = () => {
+          isSpeaking = false;
+          isPaused = false;
+          updateSpeechControls();
+        };
+        utterance.onerror = () => {
+          isSpeaking = false;
+          isPaused = false;
+          updateSpeechControls();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.warn('SpeechSynthesis error:', err);
+      }
+    }
+
+    function speakCurrentPage() {
+      appState.soundEnabled = true;
+      if (currentNarrationText) {
+        speakText(currentNarrationText, true);
+      }
+    }
+
+    // Web Audio API untuk Efek Suara (Benar, Salah, Klik, Menang) & Musik Latar Ceria
+    let audioCtx = null;
+    let bgmInterval = null;
+    let bgmStep = 0;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSFX(type) {
+      if (!appState.soundEnabled) return;
+      initAudioContext();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } else if (type === 'correct') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now); // C5
+        osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+        osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+        osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.linearRampToValueAtTime(160, now + 0.28);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'win') {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(freq, now + idx * 0.12);
+          g.gain.setValueAtTime(0.16, now + idx * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.22);
+          o.start(now + idx * 0.12);
+          o.stop(now + idx * 0.12 + 0.24);
+        });
+      }
+    }
+
+    function toggleBGM() {
+      appState.bgmEnabled = !appState.bgmEnabled;
+      const icon = document.getElementById('bgm-icon');
+      const label = document.getElementById('bgm-label');
+
+      if (appState.bgmEnabled) {
+        initAudioContext();
+        if (icon) icon.className = 'fas fa-volume-up text-emerald-600 animate-bounce';
+        if (label) label.textContent = 'Musik: ON';
+        startBGM();
+      } else {
+        if (icon) icon.className = 'fas fa-music text-slate-500';
+        if (label) label.textContent = 'Musik: OFF';
+        stopBGM();
+      }
+    }
+
+    function startBGM() {
+      stopBGM();
+      // Melodi pentatonik ceria lembut seperti kotak musik anak-anak
+      const melody = [
+        523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46,
+        523.25, 783.99, 659.25, 523.25, 587.33, 493.88, 523.25, 0
+      ];
+      bgmStep = 0;
+      bgmInterval = setInterval(() => {
+        if (!appState.bgmEnabled || !audioCtx) return;
+        const freq = melody[bgmStep % melody.length];
+        bgmStep++;
+        if (freq > 0) {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.035, now); // Volume sangat lembut agar tidak mengganggu narasi
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.38);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        }
+      }, 450);
+    }
+
+    function stopBGM() {
+      if (bgmInterval) {
+        clearInterval(bgmInterval);
+        bgmInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // 3. DATA KONTEN PEMBELAJARAN IPAS KELAS V SD (KURIKULUM MERDEKA)
+    // =========================================================================
+    const MATERI_DATA = [
+      {
+        id: 0,
+        title: '1. Mengenal Bumi dan Lingkungan',
+        icon: '🌍',
+        color: 'from-emerald-400 to-teal-500',
+        badge: 'Ekosistem & Komponen Lingkungan',
+        narration: 'Materi 1: Mengenal Bumi dan Lingkungan. Bumi adalah satu-satunya planet yang diketahui memiliki kehidupan. Lingkungan di sekitar kita tersusun atas komponen biotik yaitu makhluk hidup seperti manusia, hewan, dan tumbuhan, serta komponen abiotik yaitu benda tak hidup seperti air, tanah, udara, dan cahaya matahari.',
+        content: `
+          <p class="mb-3"><strong>Bumi</strong> adalah rumah besar bagi seluruh makhluk hidup. Di permukaan Bumi terdapat berbagai macam <strong>lingkungan</strong> yang saling terhubung membentuk sebuah <strong>ekosistem</strong>.</p>
+          <div class="grid sm:grid-cols-2 gap-3 my-4">
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4">
+              <h4 class="font-title text-emerald-700 text-lg mb-1">🌱 Komponen Biotik (Makhluk Hidup)</h4>
+              <p class="text-sm text-slate-700">Meliputi manusia, hewan (burung, ikan, kupu-kupu), tumbuhan (pohon, rumput, bunga), serta mikroorganisme pengurai di tanah.</p>
+            </div>
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4">
+              <h4 class="font-title text-sky-700 text-lg mb-1">☀️ Komponen Abiotik (Benda Tak Hidup)</h4>
+              <p class="text-sm text-slate-700">Meliputi air sungai, tanah yang subur, udara bersih, batu-batuan, suhu, dan sinar matahari yang memberi energi.</p>
+            </div>
+          </div>
+          <p>Komponen biotik dan abiotik saling membutuhkan. Jika salah satu rusak, keseimbangan alam di Bumi akan terganggu.</p>
+        `,
+        example: 'Di halaman sekolah UPTD SDN 2 Sukamarga, tanaman bunga (biotik) membutuhkan air siraman, tanah gembur, dan cahaya matahari (abiotik) agar dapat tumbuh subur dan berbunga indah.',
+        svgIllustration: `
+          <svg viewBox="0 0 360 200" class="w-full max-w-sm mx-auto drop-shadow-md">
+            <rect width="360" height="200" rx="24" fill="#e0f7fa"/>
+            <circle cx="300" cy="45" r="24" fill="#f1c40f" class="animate-pulse"/>
+            <path d="M0 145 Q90 120 180 145 T360 145 L360 200 L0 200 Z" fill="#2ecc71"/>
+            <path d="M110 155 Q180 175 260 200 L160 200 Q120 175 110 155 Z" fill="#3498db"/>
+            <!-- Pohon -->
+            <g class="animate-tree">
+              <rect x="65" y="95" width="14" height="48" rx="4" fill="#8d6e63"/>
+              <circle cx="72" cy="82" r="28" fill="#27ae60"/>
+              <circle cx="55" cy="92" r="20" fill="#2ecc71"/>
+              <circle cx="90" cy="92" r="20" fill="#2ecc71"/>
+            </g>
+            <!-- Burung & Kupu-kupu -->
+            <text x="145" y="65" font-size="24" class="animate-float">🦋</text>
+            <text x="215" y="55" font-size="22" class="animate-cloud">🐦</text>
+            <text x="265" y="155" font-size="26">🐇</text>
+            <text x="195" y="188" font-size="20">🐟</text>
+          </svg>
+        `,
+        quiz: {
+          question: 'Manakah di bawah ini yang termasuk komponen ABIOTIK dalam lingkungan?',
+          options: ['Pohon mangga dan burung', 'Air sungai, tanah, dan cahaya matahari', 'Ikan mas dan katak', 'Cacing tanah dan rumput'],
+          answerIndex: 1,
+          explanation: 'Air, tanah, dan cahaya matahari adalah benda tak hidup (komponen abiotik) yang sangat dibutuhkan makhluk hidup.'
+        }
+      },
+      {
+        id: 1,
+        title: '2. Sumber Daya Alam dan Manfaatnya',
+        icon: '🌾',
+        color: 'from-amber-400 to-orange-500',
+        badge: 'Kekayaan Alam Bumi',
+        narration: 'Materi 2: Sumber Daya Alam dan Manfaatnya. Sumber daya alam adalah segala sesuatu yang berasal dari alam untuk memenuhi kebutuhan manusia. Ada sumber daya alam yang dapat diperbarui seperti air, tumbuhan, dan hewan, serta ada yang tidak dapat diperbarui seperti minyak bumi, batu bara, dan emas.',
+        content: `
+          <p class="mb-3"><strong>Sumber Daya Alam (SDA)</strong> adalah semua kekayaan alam di Bumi yang dimanfaatkan manusia untuk memenuhi kebutuhan hidup sehari-hari.</p>
+          <div class="grid sm:grid-cols-2 gap-3 my-4">
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+              <h4 class="font-title text-amber-700 text-lg mb-1">♻️ SDA Dapat Diperbarui</h4>
+              <p class="text-sm text-slate-700">Dapat terus tersedia atau dikembangbiakkan kembali dalam waktu relatif singkat. Contoh: air, udara, sinar matahari, tanah, tumbuhan, dan hewan ternak.</p>
+            </div>
+            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+              <h4 class="font-title text-rose-700 text-lg mb-1">⛏️ SDA Tidak Dapat Diperbarui</h4>
+              <p class="text-sm text-slate-700">Jumlahnya terbatas dan butuh jutaan tahun untuk terbentuk kembali. Contoh: minyak bumi (bensin), batu bara, gas alam, emas, dan besi.</p>
+            </div>
+          </div>
+          <p>Oleh karena itu, kita harus menggunakan sumber daya alam secara <strong>bijak dan hemat</strong> agar tidak cepat habis.</p>
+        `,
+        example: 'Sinar matahari dimanfaatkan panel surya untuk menghasilkan listrik ramah lingkungan, sedangkan air sungai dimanfaatkan petani untuk mengairi sawah padi.',
+        svgIllustration: `
+          <svg viewBox="0 0 360 200" class="w-full max-w-sm mx-auto drop-shadow-md">
+            <rect width="360" height="200" rx="24" fill="#fef9e7"/>
+            <circle cx="70" cy="52" r="28" fill="#f39c12" class="animate-pulse"/>
+            <polygon points="150,145 220,55 290,145" fill="#7f8c8d"/>
+            <polygon points="220,55 200,82 220,76 240,82" fill="#ffffff"/>
+            <rect x="0" y="145" width="360" height="55" rx="12" fill="#2ecc71"/>
+            <text x="45" y="138" font-size="34">🌾</text>
+            <text x="90" y="138" font-size="34">🌽</text>
+            <text x="275" y="138" font-size="34">🐄</text>
+            <text x="155" y="182" font-size="22" fill="#fff" font-weight="bold">Kekayaan Alam Indonesia</text>
+          </svg>
+        `,
+        quiz: {
+          question: 'Mengapa kita harus menghemat penggunaan bensin dan solar?',
+          options: ['Karena berasal dari tumbuhan', 'Karena jumlahnya tidak terbatas di laut', 'Karena berasal dari minyak bumi yang tidak dapat diperbarui', 'Karena bensin mudah dibuat sendiri'],
+          answerIndex: 2,
+          explanation: 'Bensin dan solar berasal dari minyak bumi yang pembentukannya membutuhkan jutaan tahun sehingga termasuk SDA tidak dapat diperbarui.'
+        }
+      },
+      {
+        id: 2,
+        title: '3. Permasalahan Lingkungan',
+        icon: '🌊',
+        color: 'from-sky-400 to-blue-600',
+        badge: 'Waspada Bencana Ekologis',
+        narration: 'Materi 3: Permasalahan Lingkungan. Kerusakan alam menimbulkan berbagai permasalahan lingkungan seperti banjir, tanah longsor, kekeringan saat kemarau, serta pemanasan global yang membuat suhu Bumi semakin panas.',
+        content: `
+          <p class="mb-3">Ketika keseimbangan alam terganggu, muncul berbagai <strong>permasalahan lingkungan</strong> yang merugikan manusia dan makhluk hidup lainnya:</p>
+          <ul class="space-y-2 text-sm sm:text-base">
+            <li class="bg-blue-50 p-3 rounded-xl border-l-4 border-blue-500"><strong>🌊 Banjir:</strong> Terjadi karena saluran air tersumbat sampah dan berkurangnya daerah resapan air akibat penebangan pohon.</li>
+            <li class="bg-amber-50 p-3 rounded-xl border-l-4 border-amber-500"><strong>⛰️ Tanah Longsor:</strong> Terjadi di daerah perbukitan yang gundul karena tidak ada akar pohon yang menahan tanah saat hujan deras.</li>
+            <li class="bg-orange-50 p-3 rounded-xl border-l-4 border-orange-500"><strong>🏜️ Kekeringan:</strong> Kekurangan air bersih pada musim kemarau akibat rusaknya hutan penyimpan cadangan air tanah.</li>
+            <li class="bg-red-50 p-3 rounded-xl border-l-4 border-red-500"><strong>🌡️ Pemanasan Global:</strong> Meningkatnya suhu rata-rata Bumi akibat gas rumah kaca dan berkurangnya pepohonan hijau.</li>
+          </ul>
+        `,
+        example: 'Selokan di depan rumah yang penuh sampah plastik akan meluap saat hujan deras sehingga air menggenangi jalan dan masuk ke rumah warga.',
+        svgIllustration: `
+          <svg viewBox="0 0 360 200" class="w-full max-w-sm mx-auto drop-shadow-md">
+            <rect width="360" height="200" rx="24" fill="#ebf5fb"/>
+            <path d="M50 55 Q70 30 95 50 Q120 35 140 55 Q155 75 130 80 L55 80 Q35 75 50 55 Z" fill="#95a5a6" class="animate-cloud"/>
+            <line x1="70" y1="88" x2="62" y2="115" stroke="#3498db" stroke-width="3" stroke-linecap="round"/>
+            <line x1="100" y1="88" x2="92" y2="115" stroke="#3498db" stroke-width="3" stroke-linecap="round"/>
+            <line x1="125" y1="88" x2="117" y2="115" stroke="#3498db" stroke-width="3" stroke-linecap="round"/>
+            <rect x="190" y="95" width="75" height="55" rx="6" fill="#f5b041"/>
+            <polygon points="182,95 227,62 273,95" fill="#c0392b"/>
+            <path d="M0 140 Q90 128 180 140 T360 140 L360 200 L0 200 Z" fill="#2980b9"/>
+            <text x="28" y="175" font-size="24">🧴</text>
+            <text x="115" y="182" font-size="24">🛍️</text>
+            <text x="290" y="175" font-size="24">⚠️</text>
+          </svg>
+        `,
+        quiz: {
+          question: 'Apa penyebab utama terjadinya tanah longsor di daerah perbukitan saat hujan lebat?',
+          options: ['Banyaknya tanaman berakar kuat', 'Bukit yang gundul karena pohon-pohonnya ditebang', 'Terlalu banyak kolam ikan di bukit', 'Udara yang sangat sejuk'],
+          answerIndex: 1,
+          explanation: 'Akar pohon berfungsi mencengkeram tanah dan menyerap air hujan. Jika bukit gundul, tanah mudah runtuh saat hujan lebat.'
+        }
+      },
+      {
+        id: 3,
+        title: '4. Pencemaran Air, Udara, dan Tanah',
+        icon: '🏭',
+        color: 'from-purple-500 to-indigo-600',
+        badge: 'Polusi Lingkungan',
+        narration: 'Materi 4: Pencemaran Air, Udara, dan Tanah. Pencemaran lingkungan adalah masuknya zat berbahaya ke alam sehingga menurunkan kualitas lingkungan. Pencemaran air membuat sungai keruh dan ikan mati. Pencemaran udara berasal dari asap kendaraan dan pabrik. Pencemaran tanah disebabkan sampah plastik dan limbah kimia.',
+        content: `
+          <p class="mb-3"><strong>Pencemaran (polusi)</strong> terjadi ketika lingkungan terkontaminasi zat atau limbah berbahaya sehingga tidak lagi sehat bagi makhluk hidup.</p>
+          <div class="grid sm:grid-cols-3 gap-3 my-4">
+            <div class="bg-cyan-50 border-2 border-cyan-300 rounded-2xl p-3.5">
+              <div class="text-2xl mb-1">💧</div>
+              <h4 class="font-title text-cyan-800 text-base mb-1">Pencemaran Air</h4>
+              <p class="text-xs sm:text-sm text-slate-700">Disebabkan limbah pabrik, detergen, dan sampah di sungai. Air menjadi keruh, berbau, dan ikan-ikan mati.</p>
+            </div>
+            <div class="bg-slate-100 border-2 border-slate-300 rounded-2xl p-3.5">
+              <div class="text-2xl mb-1">💨</div>
+              <h4 class="font-title text-slate-800 text-base mb-1">Pencemaran Udara</h4>
+              <p class="text-xs sm:text-sm text-slate-700">Disebabkan asap kendaraan bermotor, cerobong pabrik, dan pembakaran sampah/hutan. Menyebabkan sesak napas.</p>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5">
+              <div class="text-2xl mb-1">🪱</div>
+              <h4 class="font-title text-amber-800 text-base mb-1">Pencemaran Tanah</h4>
+              <p class="text-xs sm:text-sm text-slate-700">Disebabkan tumpukan sampah plastik yang sulit terurai, baterai bekas, dan pestisida berlebihan. Tanah menjadi tidak subur.</p>
+            </div>
+          </div>
+        `,
+        example: 'Membakar tumpukan sampah plastik di halaman menghasilkan asap hitam beracun yang mencemari udara dan mengganggu pernapasan tetangga.',
+        svgIllustration: `
+          <svg viewBox="0 0 360 200" class="w-full max-w-sm mx-auto drop-shadow-md">
+            <rect width="360" height="200" rx="24" fill="#f4f6f7"/>
+            <rect x="45" y="95" width="90" height="65" rx="6" fill="#5d6d7e"/>
+            <rect x="65" y="55" width="18" height="40" fill="#34495e"/>
+            <circle cx="75" cy="40" r="14" fill="#95a5a6" class="animate-cloud"/>
+            <circle cx="95" cy="28" r="18" fill="#bdc3c7" class="animate-cloud"/>
+            <rect x="0" y="160" width="360" height="40" fill="#7f8c8d"/>
+            <text x="175" y="135" font-size="34">🚗💨</text>
+            <text x="265" y="150" font-size="30">🛢️</text>
+          </svg>
+        `,
+        quiz: {
+          question: 'Ciri-ciri air sungai yang telah mengalami pencemaran adalah...',
+          options: ['Jernih, tidak berbau, dan banyak ikan kecil', 'Berwarna keruh, berbau menyengat, dan banyak sampah', 'Sejuk dan dapat langsung diminum', 'Mengalir lancar tanpa busa'],
+          answerIndex: 1,
+          explanation: 'Air yang tercemar berubah warna menjadi keruh atau hitam, mengeluarkan bau tidak sedap, dan membahayakan biota air.'
+        }
+      },
+      {
+        id: 4,
+        title: '5. Sampah Organik, Anorganik, dan Residu',
+        icon: '♻️',
+        color: 'from-emerald-500 to-green-600',
+        badge: 'Bijak Kelola Sampah',
+        narration: 'Materi 5: Sampah Organik, Anorganik, dan Residu. Sampah dibagi menjadi tiga jenis utama. Pertama, sampah organik yang mudah membusuk seperti sisa makanan dan daun kering. Kedua, sampah anorganik yang sulit membusuk namun bisa didaur ulang seperti botol plastik, kaleng, dan kardus. Ketiga, sampah residu yang sulit didaur ulang seperti popok bekas, tisu kotor, dan pecahan kaca.',
+        content: `
+          <p class="mb-3">Memilah sampah sejak dari rumah dan sekolah memudahkan pengolahan sehingga Bumi tidak tertimbun sampah:</p>
+          <div class="grid sm:grid-cols-3 gap-3 my-4">
+            <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5">
+              <span class="inline-block bg-emerald-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">Tong Hijau</span>
+              <h4 class="font-title text-emerald-800 text-base mb-1">🍂 Sampah Organik</h4>
+              <p class="text-xs sm:text-sm text-slate-700">Berasal dari makhluk hidup dan mudah membusuk. Contoh: kulit pisang, sisa sayur, daun kering. Bisa diolah menjadi <strong>pupuk kompos</strong>.</p>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5">
+              <span class="inline-block bg-amber-400 text-slate-900 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">Tong Kuning</span>
+              <h4 class="font-title text-amber-800 text-base mb-1">🧴 Sampah Anorganik</h4>
+              <p class="text-xs sm:text-sm text-slate-700">Sulit membusuk namun dapat didaur ulang. Contoh: botol plastik, kaleng minuman, kertas kardus, botol kaca bersih.</p>
+            </div>
+            <div class="bg-rose-50 border-2 border-rose-400 rounded-2xl p-3.5">
+              <span class="inline-block bg-rose-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">Tong Merah</span>
+              <h4 class="font-title text-rose-800 text-base mb-1">🩹 Sampah Residu</h4>
+              <p class="text-xs sm:text-sm text-slate-700">Sampah sisa yang sulit didaur ulang dan perlu penanganan khusus. Contoh: popok bekas, tisu kotor, masker bekas, puntung rokok, baterai.</p>
+            </div>
+          </div>
+        `,
+        example: 'Daun-daun kering yang disapu di halaman sekolah dikumpulkan ke lubang biopori atau komposter untuk dijadikan pupuk tanaman.',
+        svgIllustration: `
+          <svg viewBox="0 0 360 200" class="w-full max-w-sm mx-auto drop-shadow-md">
+            <rect width="360" height="200" rx="24" fill="#e8f8f5"/>
+            <!-- Tong Hijau -->
+            <rect x="40" y="75" width="70" height="90" rx="12" fill="#2ecc71"/>
+            <rect x="35" y="65" width="80" height="14" rx="6" fill="#27ae60"/>
+            <text x="58" y="128" font-size="28">🍌</text>
+            <text x="45" y="185" font-size="13" font-weight="bold" fill="#1e8449">ORGANIK</text>
+            <!-- Tong Kuning -->
+            <rect x="145" y="75" width="70" height="90" rx="12" fill="#f1c40f"/>
+            <rect x="140" y="65" width="80" height="14" rx="6" fill="#f39c12"/>
+            <text x="163" y="128" font-size="28">🧴</text>
+            <text x="143" y="185" font-size="13" font-weight="bold" fill="#b7950b">ANORGANIK</text>
+            <!-- Tong Merah -->
+            <rect x="250" y="75" width="70" height="90" rx="12" fill="#e74c3c"/>
+            <rect x="245" y="65" width="80" height="14" rx="6" fill="#c0392b"/>
+            <text x="268" y="128" font-size="28">😷</text>
+            <text x="260" y="185" font-size="13" font-weight="bold" fill="#922b21">RESIDU</text>
+          </svg>
+        `,
+        quiz: {
+          question: 'Botol minuman plastik bekas dan kaleng susu termasuk jenis sampah...',
+          options: ['Sampah Organik', 'Sampah Anorganik', 'Sampah Basah', 'Sampah Kompos'],
+          answerIndex: 1,
+          explanation: 'Botol plastik dan kaleng tidak mudah membusuk tetapi dapat dikumpulkan untuk didaur ulang sehingga termasuk sampah anorganik.'
+        }
+      },
+      {
+        id: 5,
+        title: '6. Dampak Aktivitas Manusia terhadap Lingkungan',
+        icon: '🪓',
+        color: 'from-rose-500 to-pink-600',
+        badge: 'Tindakan Baik vs Buruk',
+        narration: 'Materi 6: Dampak Aktivitas Manusia terhadap Lingkungan. Aktivitas manusia sangat memengaruhi kondisi Bumi. Tindakan merusak seperti penebangan hutan liar, membuang sampah ke sungai, dan perburuan liar membuat alam rusak. Sebaliknya, tindakan baik seperti reboisasi, membuat terasering, dan menjaga kebersihan membuat alam lestari.',
+        content: `
+          <p class="mb-3">Manusia memiliki peran besar dalam menentukan masa depan Bumi. Setiap aktivitas kita membawa dampak bagi lingkungan:</p>
+          <div class="grid sm:grid-cols-2 gap-3 my-4">
+            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+              <h4 class="font-title text-rose-700 text-lg mb-2">❌ Aktivitas Merusak Lingkungan</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+                <li>Penebangan hutan secara liar (<em>illegal logging</em>).</li>
+                <li>Pembakaran hutan untuk membuka lahan.</li>
+                <li>Membuang sampah dan limbah ke sungai/laut.</li>
+                <li>Menangkap ikan menggunakan bom atau racun.</li>
+              </ul>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4">
+              <h4 class="font-title text-emerald-700 text-lg mb-2">✅ Aktivitas Melestarikan Lingkungan</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+                <li>Melakukan reboisasi (penanaman hutan kembali).</li>
+                <li>Membuat terasering pada lahan miring untuk cegah erosi.</li>
+                <li>Menggunakan transportasi ramah lingkungan seperti sepeda.</li>
+                <li>Mengolah sampah dengan prinsip 3R.</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        example: 'Menangkap ikan dengan jaring bermata besar menjaga ikan-ikan kecil tetap hidup sehingga populasi ikan di sungai dan laut tetap terjaga.',
+        svgIllustration: `
+          <svg viewBox="0 0 360 200" class="w-full max-w-sm mx-auto drop-shadow-md">
+            <rect width="180" height="200" rx="18" fill="#fadbd8"/>
+            <rect x="180" y="0" width="180" height="200" rx="18" fill="#d4efdf"/>
+            <text x="65" y="85" font-size="44">🪵</text>
+            <text x="35" y="135" font-size="14" font-weight="bold" fill="#922b21">Hutan Gundul</text>
+            <text x="45" y="160" font-size="24">😢🔥</text>
+            <text x="245" y="85" font-size="44" class="animate-tree">🌳</text>
+            <text x="215" y="135" font-size="14" font-weight="bold" fill="#1e8449">Hutan Lestari</text>
+            <text x="230" y="160" font-size="24">😊🦋</text>
+          </svg>
+        `,
+        quiz: {
+          question: 'Kegiatan menanam kembali pohon-pohon di hutan yang telah gundul disebut...',
+          options: ['Erosi', 'Reboisasi', 'Abrasi', 'Polusi'],
+          answerIndex: 1,
+          explanation: 'Reboisasi adalah penanaman kembali hutan yang gundul agar fungsi hutan sebagai penyimpan air dan penghasil oksigen kembali pulih.'
+        }
+      },
+      {
+        id: 6,
+        title: '7. Cara Menjaga dan Melestarikan Bumi',
+        icon: '🦸',
+        color: 'from-teal-400 to-emerald-600',
+        badge: 'Aksi Nyata Pahlawan Bumi',
+        narration: 'Materi 7: Cara Menjaga dan Melestarikan Bumi. Sebagai pelajar Pancasila, kita bisa menjadi pahlawan Bumi mulai dari hal sederhana. Terapkan prinsip 3R yaitu Reduce, Reuse, dan Recycle. Hematlah penggunaan air dan listrik, bawalah botol minum sendiri, serta rajin menanam dan merawat tanaman.',
+        content: `
+          <p class="mb-3">Menyelamatkan Bumi dapat dimulai dari kebiasaan kecil yang kita lakukan setiap hari di rumah dan di sekolah:</p>
+          <div class="grid sm:grid-cols-3 gap-2.5 my-3">
+            <div class="bg-emerald-50 p-3 rounded-2xl border-2 border-emerald-200 text-center">
+              <div class="text-2xl">📉</div>
+              <div class="font-title text-emerald-700">Reduce (Mengurangi)</div>
+              <p class="text-xs text-slate-600 mt-1">Mengurangi pemakaian kantong plastik sekali pakai dengan membawa tas belanja kain.</p>
+            </div>
+            <div class="bg-sky-50 p-3 rounded-2xl border-2 border-sky-200 text-center">
+              <div class="text-2xl">🔄</div>
+              <div class="font-title text-sky-700">Reuse (Menggunakan Kembali)</div>
+              <p class="text-xs text-slate-600 mt-1">Memakai botol minum isi ulang (tumbler) atau memanfaatkan botol bekas menjadi pot bunga.</p>
+            </div>
+            <div class="bg-amber-50 p-3 rounded-2xl border-2 border-amber-200 text-center">
+              <div class="text-2xl">♻️</div>
+              <div class="font-title text-amber-700">Recycle (Mendaur Ulang)</div>
+              <p class="text-xs text-slate-600 mt-1">Mengolah kertas bekas menjadi kertas daur ulang atau kerajinan tangan bermanfaat.</p>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base bg-yellow-50 p-3 rounded-xl border border-yellow-300">💡 <strong>Aksi Tambahan:</strong> Matikan lampu dan keran air jika tidak digunakan, berjalan kaki atau bersepeda ke sekolah jika jaraknya dekat, dan rawat tanaman di sekitar kita!</p>
+        `,
+        example: 'Membawa bekal makanan dan botol minum (tumbler) dari rumah ke sekolah sehingga tidak menghasilkan sampah plastik jajanan.',
+        svgIllustration: `
+          <svg viewBox="0 0 360 200" class="w-full max-w-sm mx-auto drop-shadow-md">
+            <rect width="360" height="200" rx="24" fill="#e8f8f5"/>
+            <circle cx="180" cy="100" r="62" fill="#3498db" class="animate-earth"/>
+            <path d="M145 70 Q165 55 190 72 Q205 90 185 110 Q160 115 145 95 Z" fill="#2ecc71"/>
+            <path d="M195 115 Q215 110 220 130 Q205 145 190 135 Z" fill="#2ecc71"/>
+            <circle cx="163" cy="92" r="4" fill="#1e293b"/>
+            <circle cx="197" cy="92" r="4" fill="#1e293b"/>
+            <path d="M168 108 Q180 120 192 108" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <text x="55" y="75" font-size="30" class="animate-float">🌱</text>
+            <text x="275" y="75" font-size="30" class="animate-float">🚲</text>
+            <text x="55" y="160" font-size="30" class="animate-float">💡</text>
+            <text x="275" y="160" font-size="30" class="animate-float">💧</text>
+          </svg>
+        `,
+        quiz: {
+          question: 'Membawa botol minum isi ulang (tumbler) ke sekolah untuk mengurangi sampah botol plastik termasuk penerapan prinsip...',
+          options: ['Recycle dan Polusi', 'Reduce dan Reuse', 'Pembakaran sampah', 'Penebangan liar'],
+          answerIndex: 1,
+          explanation: 'Membawa tumbler mengurangi sampah plastik baru (Reduce) sekaligus menggunakan wadah secara berulang-ulang (Reuse).'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 4. DATA EVALUASI 20 SOAL (10 PG, 5 BENAR/SALAH, 5 MENJODOHKAN)
+    // =========================================================================
+    const EVALUASI_QUESTIONS = [
+      // 1-10: Pilihan Ganda
+      {
+        type: 'pg',
+        question: 'Komponen lingkungan yang terdiri atas makhluk hidup seperti manusia, hewan, dan tumbuhan disebut komponen...',
+        options: ['Abiotik', 'Biotik', 'Sintetik', 'Geografis'],
+        correct: 1,
+        explanation: 'Komponen biotik adalah seluruh makhluk hidup yang ada dalam suatu ekosistem.'
+      },
+      {
+        type: 'pg',
+        question: 'Contoh sumber daya alam yang TIDAK dapat diperbarui adalah...',
+        options: ['Air dan angin', 'Tumbuhan dan hewan', 'Minyak bumi dan batu bara', 'Sinar matahari dan tanah'],
+        correct: 2,
+        explanation: 'Minyak bumi dan batu bara terbentuk dari sisa makhluk hidup purba selama jutaan tahun sehingga jumlahnya terbatas.'
+      },
+      {
+        type: 'pg',
+        question: 'Bencana banjir di perkotaan sering terjadi akibat ulah manusia, yaitu...',
+        options: ['Menanam pohon di pinggir jalan', 'Membuang sampah ke selokan dan sungai', 'Membuat lubang biopori di halaman', 'Membersihkan saluran air secara gotong royong'],
+        correct: 1,
+        explanation: 'Sampah yang dibuang ke selokan dan sungai menyumbat aliran air sehingga meluap saat hujan deras.'
+      },
+      {
+        type: 'pg',
+        question: 'Asap kendaraan bermotor dan cerobong pabrik dapat menyebabkan pencemaran...',
+        options: ['Air', 'Tanah', 'Udara', 'Suara'],
+        correct: 2,
+        explanation: 'Gas buang dari kendaraan bermotor dan pabrik mencemari udara dan dapat mengganggu kesehatan pernapasan.'
+      },
+      {
+        type: 'pg',
+        question: 'Kulit buah, sisa sayuran, dan daun-daun kering sebaiknya dibuang ke tempat sampah berwarna...',
+        options: ['Hijau (Organik)', 'Kuning (Anorganik)', 'Merah (Residu)', 'Biru (Kaca)'],
+        correct: 0,
+        explanation: 'Sisa makanan dan daun kering merupakan sampah organik yang mudah membusuk dan dibuang ke tong hijau.'
+      },
+      {
+        type: 'pg',
+        question: 'Sampah yang sulit membusuk tetapi masih dapat dikumpulkan untuk didaur ulang disebut sampah...',
+        options: ['Organik', 'Anorganik', 'Kompos', 'Alami'],
+        correct: 1,
+        explanation: 'Sampah anorganik seperti plastik, kaleng, dan kardus dapat didaur ulang menjadi barang baru.'
+      },
+      {
+        type: 'pg',
+        question: 'Manakah di bawah ini yang termasuk sampah RESIDU?',
+        options: ['Daun mangga kering', 'Botol plastik mineral', 'Popok bekas dan tisu kotor', 'Kardus susu bersih'],
+        correct: 2,
+        explanation: 'Popok bekas dan tisu kotor sulit didaur ulang sehingga digolongkan sebagai sampah residu.'
+      },
+      {
+        type: 'pg',
+        question: 'Penebangan hutan secara liar di daerah lereng gunung dapat mengakibatkan bencana...',
+        options: ['Gempa bumi', 'Tanah longsor dan banjir bandang', 'Tsunami', 'Angin topan'],
+        correct: 1,
+        explanation: 'Tanpa akar pepohonan, tanah di lereng gunung tidak mampu menahan air hujan sehingga mudah longsor.'
+      },
+      {
+        type: 'pg',
+        question: 'Memanfaatkan botol plastik bekas menjadi pot tanaman hias merupakan contoh penerapan prinsip...',
+        options: ['Reduce (Mengurangi)', 'Reuse (Menggunakan kembali)', 'Replace (Mengganti)', 'Refuse (Menolak)'],
+        correct: 1,
+        explanation: 'Menggunakan kembali botol bekas untuk fungsi baru seperti pot tanaman adalah contoh Reuse.'
+      },
+      {
+        type: 'pg',
+        question: 'Tujuan utama melakukan reboisasi pada lahan yang gundul adalah...',
+        options: ['Memperluas lahan parkir kendaraan', 'Mengembalikan fungsi hutan sebagai penyimpan air dan penghasil oksigen', 'Memudahkan penebangan kayu berikutnya', 'Mengurangi jumlah hewan di hutan'],
+        correct: 1,
+        explanation: 'Reboisasi memulihkan ekosistem hutan agar mampu menyerap air hujan dan menghasilkan udara bersih.'
+      },
+      // 11-15: Benar atau Salah
+      {
+        type: 'bs',
+        question: 'Air hasil penyaringan sederhana menggunakan botol bekas, kerikil, pasir, dan kapas sudah jernih sehingga aman untuk langsung diminum.',
+        options: ['Benar', 'Salah'],
+        correct: 1,
+        explanation: 'Salah! Penyaring sederhana hanya menyaring kotoran fisik, bukan membunuh kuman/bakteri, sehingga TIDAK BOLEH diminum.'
+      },
+      {
+        type: 'bs',
+        question: 'Sampah organik seperti sisa sayuran dan daun kering dapat diolah menjadi pupuk kompos yang menyuburkan tanaman.',
+        options: ['Benar', 'Salah'],
+        correct: 0,
+        explanation: 'Benar! Mikroorganisme menguraikan sampah organik menjadi humus/kompos yang kaya nutrisi bagi tanaman.'
+      },
+      {
+        type: 'bs',
+        question: 'Membakar sampah plastik di halaman rumah adalah cara paling ramah lingkungan untuk menghilangkan sampah.',
+        options: ['Benar', 'Salah'],
+        correct: 1,
+        explanation: 'Salah! Membakar plastik menghasilkan asap beracun yang mencemari udara dan berbahaya bagi paru-paru.'
+      },
+      {
+        type: 'bs',
+        question: 'Mematikan keran air saat sedang menggosok gigi merupakan tindakan menghemat sumber daya air.',
+        options: ['Benar', 'Salah'],
+        correct: 0,
+        explanation: 'Benar! Menutup keran saat tidak digunakan mencegah terbuangnya air bersih secara sia-sia.'
+      },
+      {
+        type: 'bs',
+        question: 'Pencemaran tanah oleh sampah plastik tidak berpengaruh terhadap kesuburan tanaman di sekitarnya.',
+        options: ['Benar', 'Salah'],
+        correct: 1,
+        explanation: 'Salah! Plastik yang tertimbun di tanah menghalangi peresapan air dan udara bagi akar tumbuhan serta cacing tanah.'
+      },
+      // 16-20: Menjodohkan
+      {
+        type: 'match',
+        question: 'Jodohkan istilah berikut dengan artinya yang tepat: REBOISASI',
+        options: ['Penanaman kembali hutan yang gundul', 'Pengikisan tanah oleh air hujan', 'Pembuangan limbah pabrik ke sungai', 'Pengolahan sampah menjadi kompos'],
+        correct: 0,
+        explanation: 'Reboisasi berarti penghijauan atau penanaman kembali pohon di hutan yang gundul.'
+      },
+      {
+        type: 'match',
+        question: 'Jodohkan jenis sampah berikut dengan contohnya: SAMPAH ANORGANIK',
+        options: ['Sisa nasi dan kulit apel', 'Kaleng minuman dan botol plastik', 'Masker bekas dan popok bayi', 'Ranting pohon dan daun gugur'],
+        correct: 1,
+        explanation: 'Kaleng minuman dan botol plastik adalah sampah anorganik yang dapat didaur ulang.'
+      },
+      {
+        type: 'match',
+        question: 'Jodohkan tindakan hemat energi berikut dengan manfaatnya: MEMATIKAN LAMPU DI SIANG HARI',
+        options: ['Menghemat penggunaan listrik dan mengurangi pemanasan global', 'Membuat ruangan menjadi pengap', 'Menambah tagihan listrik rumah', 'Mengotori udara di sekitar rumah'],
+        correct: 0,
+        explanation: 'Mematikan lampu saat siang hari menghemat energi listrik yang sebagian besar masih berasal dari pembangkit batu bara.'
+      },
+      {
+        type: 'match',
+        question: 'Jodohkan komponen ekosistem berikut: CAHAYA MATAHARI DAN AIR',
+        options: ['Komponen Biotik', 'Komponen Abiotik', 'Sampah Residu', 'Limbah Industri'],
+        correct: 1,
+        explanation: 'Cahaya matahari dan air adalah benda tak hidup penyusun lingkungan yang disebut komponen abiotik.'
+      },
+      {
+        type: 'match',
+        question: 'Jodohkan prinsip 3R berikut dengan contohnya: REDUCE (MENGURANGI)',
+        options: ['Membawa tas belanja kain sendiri agar tidak memakai kantong kresek', 'Membuang sampah ke sungai saat hujan', 'Membakar daun kering di pinggir jalan', 'Membiarkan keran air terus mengalir'],
+        correct: 0,
+        explanation: 'Membawa tas belanja kain mengurangi timbulan sampah kantong plastik sekali pakai (Reduce).'
+      }
+    ];
+
+    // =========================================================================
+    // 5. NAVIGASI HALAMAN & MODAL UTILITY
+    // =========================================================================
+    function showModal(title, message, icon = '🌟') {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      document.getElementById('modal-icon').textContent = icon;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      playSFX('click');
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    function navigateTo(page, subIndex = null) {
+      playSFX('click');
+      stopSpeech();
+      clearGameTimers();
+
+      appState.currentPage = page;
+      if (subIndex !== null) {
+        if (page === 'materi') appState.activeMateriIndex = subIndex;
+        if (page === 'simulasi') appState.activeSimulasiIndex = subIndex;
+        if (page === 'praktikum') appState.activePraktikumIndex = subIndex;
+        if (page === 'game') appState.activeGameIndex = subIndex;
+      }
+
+      const header = document.getElementById('main-header');
+      const narrationBar = document.getElementById('narration-bar');
+      if (page === 'splash') {
+        header.classList.add('hidden');
+        if (narrationBar) narrationBar.classList.add('hidden');
+      } else {
+        header.classList.remove('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderCurrentPage();
+    }
+
+    function renderCurrentPage() {
+      const container = document.getElementById('app-container');
+      switch (appState.currentPage) {
+        case 'splash': renderSplash(container); break;
+        case 'menu': renderMainMenu(container); break;
+        case 'materi': renderMateriPage(container); break;
+        case 'simulasi': renderSimulasiPage(container); break;
+        case 'praktikum': renderPraktikumPage(container); break;
+        case 'game': renderGamePage(container); break;
+        case 'lkpd': renderLKPDPage(container); break;
+        case 'evaluasi': renderEvaluasiPage(container); break;
+        case 'pengembang': renderPengembangPage(container); break;
+        case 'petunjuk': renderPetunjukPage(container); break;
+        default: renderSplash(container);
+      }
+    }
+
+    // =========================================================================
+    // 6. HALAMAN PEMBUKA (SPLASH SCREEN)
+    // =========================================================================
+    let splashAutoNarrated = false;
+
+    function renderSplash(container) {
+      const welcomeNarration = 'Halo anak-anak hebat kelas lima! Selamat datang di Media Pembelajaran Interaktif Sayangi Bumi, Petualangan Menyelamatkan Planet Kita. Mata Pelajaran IPAS Kelas lima SD Fase C, UPTD SDN 2 Sukamarga. Dikembangkan oleh Awalul Marifatun Khasanah, S.Pd. Ayo klik tombol Mulai Belajar untuk berpetualang menjaga Bumi!';
+      currentNarrationText = welcomeNarration;
+
+      container.innerHTML = `
+        <div onclick="triggerAutoSplashNarration()" class="min-h-[88vh] flex flex-col items-center justify-center relative overflow-hidden rounded-3xl bg-gradient-to-b from-sky-300 via-sky-100 to-emerald-200 p-5 sm:p-10 shadow-2xl border-4 border-white page-enter">
+          <!-- Dekorasi Awan & Matahari -->
+          <div class="absolute top-6 left-8 text-5xl sm:text-6xl animate-cloud opacity-90 select-none">☁️</div>
+          <div class="absolute top-12 right-10 text-4xl sm:text-5xl animate-cloud opacity-85 select-none" style="animation-delay: 2s">☁️</div>
+          <div class="absolute top-6 right-1/4 text-5xl sm:text-6xl animate-pulse select-none">☀️</div>
+
+          <!-- Konten Utama 2 Kolom -->
+          <div class="grid lg:grid-cols-12 gap-8 items-center w-full max-w-6xl z-10">
+            <!-- Ilustrasi Kartun 3D Bumi Tersenyum, Pepohonan, Anak-anak -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="relative w-60 h-60 sm:w-72 sm:h-72 earth-3d-sphere rounded-full flex items-center justify-center animate-earth">
+                <!-- Peta Benua Kartun + Wajah Bumi Tersenyum -->
+                <svg viewBox="0 0 220 220" class="w-full h-full">
+                  <!-- Benua Hijau -->
+                  <path d="M45 65 Q75 35 115 55 Q135 75 110 105 Q80 125 55 100 Z" fill="#2ecc71" opacity="0.95"/>
+                  <path d="M135 95 Q175 80 185 115 Q175 155 140 145 Q120 130 135 95 Z" fill="#27ae60" opacity="0.95"/>
+                  <path d="M65 145 Q95 135 110 165 Q90 185 65 170 Z" fill="#2ecc71" opacity="0.9"/>
+                  <!-- Mata Berbinar -->
+                  <circle cx="85" cy="95" r="9" fill="#1e293b"/>
+                  <circle cx="88" cy="92" r="3" fill="#ffffff"/>
+                  <circle cx="135" cy="95" r="9" fill="#1e293b"/>
+                  <circle cx="138" cy="92" r="3" fill="#ffffff"/>
+                  <!-- Pipi Merona -->
+                  <ellipse cx="70" cy="110" rx="10" ry="6" fill="#ff7675" opacity="0.7"/>
+                  <ellipse cx="150" cy="110" rx="10" ry="6" fill="#ff7675" opacity="0.7"/>
+                  <!-- Senyum Ceria -->
+                  <path d="M92 115 Q110 136 128 115" stroke="#1e293b" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  <!-- Daun Tumbuh di Atas Bumi -->
+                  <path d="M110 15 Q95 -5 80 8 Q95 20 110 15 Z" fill="#2ecc71"/>
+                  <path d="M110 15 Q125 -5 140 8 Q125 20 110 15 Z" fill="#27ae60"/>
+                </svg>
+                <!-- Elemen Mengorbit -->
+                <span class="absolute -top-3 left-6 text-4xl animate-float">🌳</span>
+                <span class="absolute -bottom-2 left-4 text-4xl animate-float" style="animation-delay:1s">🌻</span>
+                <span class="absolute -bottom-2 right-4 text-4xl animate-float" style="animation-delay:1.5s">👧🏽👦🏻</span>
+                <span class="absolute top-6 -right-4 text-3xl animate-float" style="animation-delay:0.5s">🦋</span>
+              </div>
+            </div>
+
+            <!-- Identitas Lengkap & Tombol Aksi -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-4">
+              <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white/90 px-4 py-1.5 rounded-full shadow-sm border-2 border-emerald-400">
+                <span class="text-emerald-700 font-extrabold text-xs sm:text-sm tracking-wide uppercase">
+                  📘 MEDIA PEMBELAJARAN INTERAKTIF IPAS • KELAS V SD - FASE C
+                </span>
+              </div>
+
+              <h1 class="text-4xl sm:text-6xl font-title text-emerald-700 drop-shadow-sm tracking-tight">
+                SAYANGI BUMI
+              </h1>
+              <p class="text-xl sm:text-2xl font-title text-sky-700">
+                ✨ Petualangan Menyelamatkan Planet Kita ✨
+              </p>
+
+              <!-- Kartu Identitas Sekolah & Pengembang -->
+              <div class="bg-white/90 backdrop-blur rounded-2xl p-4 border-2 border-sky-200 shadow-md max-w-xl mx-auto lg:mx-0">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm sm:text-base">
+                  <div>
+                    <div class="font-extrabold text-emerald-800"><i class="fas fa-school mr-1.5 text-emerald-600"></i>UPTD SDN 2 SUKAMARGA</div>
+                    <div class="font-bold text-slate-700 mt-0.5"><i class="fas fa-chalkboard-teacher mr-1.5 text-sky-600"></i>Pengembang: Awalul Marifatun Khasanah, S.Pd.</div>
+                  </div>
+                  <span class="self-start sm:self-center bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs px-3 py-1 rounded-xl">
+                    Guru Kelas V
+                  </span>
+                </div>
+              </div>
+
+              <!-- Tombol Utama Halaman Pembuka -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                <button onclick="event.stopPropagation(); startLearningFromSplash()" class="btn-3d btn-green px-7 py-4 text-lg sm:text-xl flex items-center gap-2.5">
+                  <i class="fas fa-rocket"></i>
+                  <span>MULAI BELAJAR</span>
+                </button>
+                <button onclick="event.stopPropagation(); navigateTo('petunjuk')" class="btn-3d btn-yellow px-5 py-4 text-base sm:text-lg flex items-center gap-2">
+                  <i class="fas fa-compass"></i>
+                  <span>PETUNJUK</span>
+                </button>
+                <button id="splash-sound-btn" onclick="event.stopPropagation(); toggleSplashSound()" class="btn-3d btn-blue px-5 py-4 text-base sm:text-lg flex items-center gap-2">
+                  <i id="splash-sound-icon" class="fas ${appState.soundEnabled ? 'fa-volume-up' : 'fa-volume-mute'}"></i>
+                  <span id="splash-sound-label">SUARA ${appState.soundEnabled ? 'ON' : 'OFF'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Latar Bukit Hijau & Sungai di Bawah -->
+          <div class="w-full mt-8 pt-3 border-t-2 border-emerald-300/60 flex flex-wrap items-center justify-center gap-4 text-2xl sm:text-3xl select-none">
+            <span>🌲</span><span>🌷</span><span>🐇</span><span>🏞️</span><span>🦌</span><span>🌻</span><span>🌳</span>
+          </div>
+        </div>
+      `;
+
+      // Coba jalankan narasi pembuka otomatis saat dimuat
+      setTimeout(() => {
+        if (appState.currentPage === 'splash' && appState.soundEnabled && !splashAutoNarrated) {
+          speakText(welcomeNarration, false);
+        }
+      }, 600);
+    }
+
+    function triggerAutoSplashNarration() {
+      if (!splashAutoNarrated && appState.soundEnabled && appState.currentPage === 'splash') {
+        splashAutoNarrated = true;
+        initAudioContext();
+        speakText(currentNarrationText, false);
+      }
+    }
+
+    // =========================================================================
+    // 7. MENU UTAMA (8 MENU INTERAKTIF)
+    // =========================================================================
+    function renderMainMenu(container) {
+      currentNarrationText = 'Ini adalah Menu Utama Sayangi Bumi. Silakan pilih salah satu dari delapan menu petualangan: Materi, Simulasi, Praktikum, Game, LKPD, Evaluasi, Pengembang, atau Petunjuk Penggunaan.';
+
+      const menus = [
+        {
+          id: 'materi',
+          title: '1. MATERI',
+          subtitle: '7 Topik Lengkap IPAS',
+          icon: '📚',
+          gradient: 'from-emerald-400 to-green-600',
+          badge: `${appState.progress.materiRead.filter(Boolean).length}/7 Selesai`
+        },
+        {
+          id: 'simulasi',
+          title: '2. SIMULASI',
+          subtitle: '4 Simulasi Lingkungan',
+          icon: '🧪',
+          gradient: 'from-sky-400 to-blue-600',
+          badge: `${appState.progress.simulasiDone.filter(Boolean).length}/4 Dicoba`
+        },
+        {
+          id: 'praktikum',
+          title: '3. PRAKTIKUM',
+          subtitle: '3 Proyek Eksperimen',
+          icon: '🔬',
+          gradient: 'from-teal-400 to-cyan-600',
+          badge: `${appState.progress.praktikumDone.filter(Boolean).length}/3 Praktik`
+        },
+        {
+          id: 'game',
+          title: '4. GAME',
+          subtitle: '3 Permainan Edukatif',
+          icon: '🎮',
+          gradient: 'from-amber-400 to-orange-500',
+          badge: `Skor Terbaik: ${Math.max(...appState.progress.gameBestScores)}`
+        },
+        {
+          id: 'lkpd',
+          title: '5. LKPD',
+          subtitle: 'Misi Kecilku Digital',
+          icon: '📝',
+          gradient: 'from-lime-400 to-emerald-600',
+          badge: appState.progress.lkpdCompleted ? 'Sudah Diisi ✅' : 'Siap Dikerjakan'
+        },
+        {
+          id: 'evaluasi',
+          title: '6. EVALUASI',
+          subtitle: '20 Soal & Nilai Otomatis',
+          icon: '🏆',
+          gradient: 'from-indigo-400 to-purple-600',
+          badge: appState.progress.evaluasiScore !== null ? `Nilai: ${appState.progress.evaluasiScore}` : 'Belum Dikerjakan'
+        },
+        {
+          id: 'pengembang',
+          title: '7. PENGEMBANG',
+          subtitle: 'Profil Guru Kelas V',
+          icon: '👩‍🏫',
+          gradient: 'from-pink-400 to-rose-500',
+          badge: 'SDN 2 Sukamarga'
+        },
+        {
+          id: 'petunjuk',
+          title: '8. PETUNJUK',
+          subtitle: 'Panduan Penggunaan MPI',
+          icon: '🧭',
+          gradient: 'from-yellow-400 to-amber-500',
+          badge: 'Bantuan Belajar'
+        }
+      ];
+
+      container.innerHTML = `
+        <div class="page-enter space-y-6">
+          <!-- Banner Selamat Datang di Menu Utama -->
+          <div class="clay-card p-5 sm:p-6 bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 text-center sm:text-left">
+              <div class="text-5xl sm:text-6xl animate-float">🌍</div>
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-title">Peta Petualangan Sayangi Bumi</h2>
+                <p class="text-emerald-50 font-semibold text-sm sm:text-base">Pilih menu di bawah ini untuk belajar, bereksperimen, bermain, dan menguji kemampuanmu!</p>
+              </div>
+            </div>
+            <button onclick="speakText(currentNarrationText)" class="btn-3d btn-yellow px-4 py-2.5 text-sm shrink-0 flex items-center gap-2">
+              <i class="fas fa-volume-up"></i> Dengarkan Panduan
+            </button>
+          </div>
+
+          <!-- Grid 8 Menu Interaktif -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${menus.map(m => `
+              <button onclick="navigateTo('${m.id}')" class="clay-card clay-card-hover p-5 text-left flex flex-col justify-between group focus:outline-none focus:ring-4 focus:ring-amber-300">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${m.gradient} flex items-center justify-center text-3xl sm:text-4xl shadow-md group-hover:scale-110 transition-transform">
+                      ${m.icon}
+                    </div>
+                    <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                      ${m.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-xl font-title text-slate-800 group-hover:text-emerald-600 transition-colors">${m.title}</h3>
+                  <p class="text-sm font-semibold text-slate-500 mt-1">${m.subtitle}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-emerald-600">
+                  <span>Buka Menu</span>
+                  <i class="fas fa-arrow-circle-right text-lg group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. MENU MATERI (7 SUBMATERI + AUDIO + KUIS SINGKAT)
+    // =========================================================================
+    function renderMateriPage(container) {
+      const idx = appState.activeMateriIndex;
+      const m = MATERI_DATA[idx];
+      currentNarrationText = m.narration;
+
+      // Tandai materi telah dibaca
+      if (!appState.progress.materiRead[idx]) {
+        appState.progress.materiRead[idx] = true;
+        saveProgress();
+      }
+
+      container.innerHTML = `
+        <div class="page-enter space-y-5">
+          <!-- Navigasi Tab 7 Submateri -->
+          <div class="clay-card p-3 sm:p-4">
+            <div class="flex items-center justify-between mb-2 px-1">
+              <span class="font-title text-emerald-700 text-base sm:text-lg"><i class="fas fa-book-open mr-2"></i>Daftar Submateri IPAS Kelas V</span>
+              <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                Terbaca: ${appState.progress.materiRead.filter(Boolean).length} / 7
+              </span>
+            </div>
+            <div class="flex gap-2 overflow-x-auto pb-2">
+              ${MATERI_DATA.map((item, i) => `
+                <button onclick="navigateTo('materi', ${i})" class="shrink-0 px-3.5 py-2 rounded-2xl font-bold text-xs sm:text-sm border-2 transition-all flex items-center gap-1.5 ${
+                  i === idx
+                    ? 'bg-emerald-500 text-white border-emerald-600 shadow-md'
+                    : appState.progress.materiRead[i]
+                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                }">
+                  <span>${item.icon}</span>
+                  <span>Materi ${i + 1}</span>
+                  ${appState.progress.materiRead[i] ? '<i class="fas fa-check-circle text-xs"></i>' : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Kartu Konten Utama Submateri -->
+          <div class="clay-card p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-100">
+              <div>
+                <span class="inline-block bg-gradient-to-r ${m.color} text-white text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                  ${m.badge}
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-title text-slate-800">${m.title}</h2>
+              </div>
+              <button onclick="speakText(MATERI_DATA[${idx}].narration)" class="btn-3d btn-yellow px-4 py-3 text-sm sm:text-base flex items-center gap-2">
+                <i class="fas fa-volume-up text-lg"></i>
+                <span>Bacakan Materi</span>
+              </button>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-center mt-5">
+              <!-- Penjelasan & Contoh -->
+              <div class="lg:col-span-7 space-y-4 text-slate-700 text-base leading-relaxed">
+                ${m.content}
+
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mt-4">
+                  <div class="font-title text-amber-800 text-base flex items-center gap-2 mb-1">
+                    <span class="text-xl">💡</span> Contoh dalam Kehidupan Sehari-hari:
+                  </div>
+                  <p class="text-sm sm:text-base text-slate-700 font-semibold">${m.example}</p>
+                </div>
+              </div>
+
+              <!-- Ilustrasi Kartun Animasi -->
+              <div class="lg:col-span-5 flex flex-col items-center">
+                <div class="w-full bg-gradient-to-b from-sky-50 to-emerald-50 p-4 rounded-3xl border-2 border-emerald-200">
+                  ${m.svgIllustration}
+                  <p class="text-center text-xs font-bold text-slate-500 mt-2">Ilustrasi Pembelajaran: ${m.badge}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kuis Singkat Submateri -->
+            <div class="mt-8 bg-sky-50 border-2 border-sky-300 rounded-3xl p-5 sm:p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-2xl">🎯</span>
+                <h3 class="text-xl font-title text-sky-800">Kuis Singkat Pemahaman</h3>
+              </div>
+              <p class="font-bold text-slate-800 mb-4 text-base sm:text-lg">${m.quiz.question}</p>
+              <div class="grid sm:grid-cols-2 gap-3" id="mini-quiz-options">
+                ${m.quiz.options.map((opt, optIdx) => `
+                  <button onclick="checkMiniQuiz(${idx}, ${optIdx})" class="mini-quiz-btn text-left p-3.5 rounded-2xl bg-white hover:bg-sky-100 border-2 border-sky-200 font-bold text-slate-700 transition-all flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-sky-500 text-white flex items-center justify-center font-title shrink-0">${String.fromCharCode(65 + optIdx)}</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div id="mini-quiz-feedback" class="hidden mt-4 p-4 rounded-2xl font-bold text-sm sm:text-base"></div>
+            </div>
+
+            <!-- Navigasi Bawah Materi -->
+            <div class="mt-6 pt-5 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="navigateTo('menu')" class="btn-3d btn-white px-5 py-3 text-sm sm:text-base flex items-center gap-2">
+                <i class="fas fa-th-large"></i> Kembali ke Menu
+              </button>
+              <div class="flex items-center gap-2">
+                ${idx > 0 ? `
+                  <button onclick="navigateTo('materi', ${idx - 1})" class="btn-3d btn-blue px-4 py-3 text-sm sm:text-base">
+                    <i class="fas fa-arrow-left mr-1"></i> Sebelumnya
+                  </button>
+                ` : ''}
+                ${idx < MATERI_DATA.length - 1 ? `
+                  <button onclick="navigateTo('materi', ${idx + 1})" class="btn-3d btn-green px-5 py-3 text-sm sm:text-base">
+                    Materi Berikutnya <i class="fas fa-arrow-right ml-1"></i>
+                  </button>
+                ` : `
+                  <button onclick="navigateTo('simulasi')" class="btn-3d btn-green px-5 py-3 text-sm sm:text-base">
+                    Lanjut ke Simulasi <i class="fas fa-flask ml-1"></i>
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkMiniQuiz(materiIdx, selectedIdx) {
+      const quiz = MATERI_DATA[materiIdx].quiz;
+      const feedbackEl = document.getElementById('mini-quiz-feedback');
+      const buttons = document.querySelectorAll('.mini-quiz-btn');
+
+      buttons.forEach((btn, i) => {
+        btn.classList.remove('bg-emerald-100', 'border-emerald-500', 'bg-rose-100', 'border-rose-500');
+        if (i === quiz.answerIndex) {
+          btn.classList.add('bg-emerald-100', 'border-emerald-500');
+        } else if (i === selectedIdx) {
+          btn.classList.add('bg-rose-100', 'border-rose-500');
+        }
+      });
+
+      feedbackEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+      if (selectedIdx === quiz.answerIndex) {
+        playSFX('correct');
+        feedbackEl.classList.add('bg-emerald-100', 'text-emerald-800');
+        feedbackEl.innerHTML = `<i class="fas fa-check-circle text-xl mr-2"></i>Jawabanmu Benar! ${quiz.explanation}`;
+        speakText('Hebat! Jawabanmu benar. ' + quiz.explanation, false);
+      } else {
+        playSFX('wrong');
+        feedbackEl.classList.add('bg-rose-100', 'text-rose-800');
+        feedbackEl.innerHTML = `<i class="fas fa-times-circle text-xl mr-2"></i>Kurang tepat, coba perhatikan lagi: ${quiz.explanation}`;
+        speakText('Kurang tepat. ' + quiz.explanation, false);
+      }
+    }
+
+    // =========================================================================
+    // 9. MENU SIMULASI (4 SIMULASI INTERAKTIF DENGAN SEBELUM VS SESUDAH)
+    // =========================================================================
+    let simState = {
+      // Sim 1: Memilah sampah
+      trashItems: [
+        { id: 1, name: 'Kulit Pisang', emoji: '🍌', type: 'organik', sorted: false },
+        { id: 2, name: 'Botol Plastik', emoji: '🧴', type: 'anorganik', sorted: false },
+        { id: 3, name: 'Popok Bekas', emoji: '🧷', type: 'residu', sorted: false },
+        { id: 4, name: 'Daun Kering', emoji: '🍂', type: 'organik', sorted: false },
+        { id: 5, name: 'Kaleng Minuman', emoji: '🥫', type: 'anorganik', sorted: false },
+        { id: 6, name: 'Tisu Kotor', emoji: '🧻', type: 'residu', sorted: false }
+      ],
+      selectedTrashId: null,
+      // Sim 2: Pencemaran air (0 = sangat bersih, 100 = sangat tercemar)
+      waterPollution: 20,
+      // Sim 3: Penebangan pohon (jumlah pohon dari 8 ke 0)
+      treesCount: 8,
+      isRaining: false,
+      // Sim 4: Penghijauan (0 = tandus, 1 = ditanam bibit, 2 = disiram, 3 = diberi pupuk & rimbun)
+      greeningStage: 0
+    };
+
+    function renderSimulasiPage(container) {
+      const idx = appState.activeSimulasiIndex;
+      const sims = [
+        { title: '1. Simulasi Memilah Sampah', icon: '🗑️' },
+        { title: '2. Simulasi Pencemaran Air', icon: '💧' },
+        { title: '3. Simulasi Penebangan Pohon', icon: '🪓' },
+        { title: '4. Simulasi Penghijauan', icon: '🌱' }
+      ];
+
+      container.innerHTML = `
+        <div class="page-enter space-y-5">
+          <!-- Tab Pilihan 4 Simulasi -->
+          <div class="clay-card p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-xl sm:text-2xl font-title text-sky-700"><i class="fas fa-flask mr-2"></i>Laboratorium Simulasi Lingkungan</h2>
+              <span class="text-xs font-extrabold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">
+                Selesai: ${appState.progress.simulasiDone.filter(Boolean).length} / 4 Simulasi
+              </span>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+              ${sims.map((s, i) => `
+                <button onclick="navigateTo('simulasi', ${i})" class="p-3 rounded-2xl font-bold text-xs sm:text-sm border-2 transition-all flex items-center justify-center gap-2 ${
+                  i === idx
+                    ? 'bg-sky-500 text-white border-sky-600 shadow-md'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-sky-50'
+                }">
+                  <span class="text-lg">${s.icon}</span>
+                  <span>${s.title}</span>
+                  ${appState.progress.simulasiDone[i] ? '<i class="fas fa-check-circle text-emerald-300"></i>' : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Area Konten Simulasi Aktif -->
+          <div id="simulasi-content-area" class="clay-card p-5 sm:p-7"></div>
+        </div>
+      `;
+
+      const area = document.getElementById('simulasi-content-area');
+      if (idx === 0) renderSimulasi1Sampah(area);
+      if (idx === 1) renderSimulasi2Air(area);
+      if (idx === 2) renderSimulasi3Penebangan(area);
+      if (idx === 3) renderSimulasi4Penghijauan(area);
+    }
+
+    // SIMULASI 1: MEMILAH SAMPAH
+    function renderSimulasi1Sampah(area) {
+      const remaining = simState.trashItems.filter(t => !t.sorted);
+      const sortedCount = simState.trashItems.length - remaining.length;
+      const narasi = 'Simulasi 1: Memilah Sampah. Klik atau seret setiap jenis sampah ke dalam tong sampah yang sesuai. Tong hijau untuk sampah organik, tong kuning untuk anorganik, dan tong merah untuk residu.';
+      currentNarrationText = narasi;
+
+      if (sortedCount === simState.trashItems.length && !appState.progress.simulasiDone[0]) {
+        appState.progress.simulasiDone[0] = true;
+        saveProgress();
+      }
+
+      area.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-2xl font-title text-emerald-700">🗑️ Simulasi Memilah Sampah</h3>
+              <p class="text-sm text-slate-600 font-semibold">Klik salah satu sampah lalu klik tong yang tepat, atau seret (drag) sampah ke tong!</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="speakText('${narasi}')" class="btn-3d btn-yellow px-3.5 py-2 text-sm"><i class="fas fa-volume-up mr-1"></i>Suara</button>
+              <button onclick="resetSim1()" class="btn-3d btn-white px-3.5 py-2 text-sm"><i class="fas fa-redo mr-1"></i>Ulangi</button>
+            </div>
+          </div>
+
+          <!-- Perbandingan Sebelum vs Sesudah -->
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl border-2 ${sortedCount === 0 ? 'bg-rose-50 border-rose-300' : 'bg-slate-50 border-slate-200'}">
+              <div class="font-title text-sm text-rose-700">📌 Kondisi Awal (Sebelum Dipilah):</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Taman sekolah terlihat kotor karena sampah organik, plastik, dan residu bercampur menjadi satu dan menimbulkan bau.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border-2 ${sortedCount === simState.trashItems.length ? 'bg-emerald-50 border-emerald-400' : 'bg-slate-50 border-slate-200'}">
+              <div class="font-title text-sm text-emerald-700">✨ Kondisi Setelah Dipilah (${sortedCount}/${simState.trashItems.length}):</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">${sortedCount === simState.trashItems.length ? 'Taman bersih berseri! Sampah organik siap jadi kompos, dan anorganik siap didaur ulang.' : 'Ayo pilah semua sampah untuk melihat perubahan taman!'}</p>
+            </div>
+          </div>
+
+          <!-- Area Sampah Berserakan -->
+          <div class="bg-gradient-to-b from-sky-100 to-emerald-100 p-5 rounded-3xl border-2 border-emerald-300 min-h-[130px] flex flex-wrap items-center justify-center gap-4">
+            ${remaining.length > 0 ? remaining.map(item => `
+              <div draggable="true"
+                   ondragstart="handleSimDragStart(event, ${item.id})"
+                   onclick="selectSimTrash(${item.id})"
+                   class="draggable-item bg-white p-3.5 rounded-2xl shadow-md border-3 text-center w-28 ${simState.selectedTrashId === item.id ? 'border-amber-500 ring-4 ring-amber-300 scale-105' : 'border-slate-200'}">
+                <div class="text-4xl mb-1">${item.emoji}</div>
+                <div class="text-xs font-extrabold text-slate-700">${item.name}</div>
+              </div>
+            `).join('') : `
+              <div class="text-center py-4">
+                <div class="text-5xl mb-2 animate-bounce">🌟🌺🦋</div>
+                <div class="font-title text-xl text-emerald-800">Luar Biasa! Semua Sampah Sudah Dipilah dengan Benar!</div>
+              </div>
+            `}
+          </div>
+
+          <!-- 3 Tong Sampah Target -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5">
+            <div ondragover="event.preventDefault()" ondrop="handleSimDrop(event, 'organik')" onclick="dropSimTrashTo('organik')"
+                 class="cursor-pointer bg-emerald-500 hover:bg-emerald-600 text-white p-4 sm:p-5 rounded-3xl text-center shadow-lg border-4 border-emerald-300 transition-transform hover:scale-105">
+              <div class="text-4xl sm:text-5xl mb-1">♻️</div>
+              <div class="font-title text-base sm:text-xl">ORGANIK</div>
+              <div class="text-xs opacity-90 hidden sm:block">Sisa Makanan & Daun</div>
+            </div>
+            <div ondragover="event.preventDefault()" ondrop="handleSimDrop(event, 'anorganik')" onclick="dropSimTrashTo('anorganik')"
+                 class="cursor-pointer bg-amber-400 hover:bg-amber-500 text-slate-900 p-4 sm:p-5 rounded-3xl text-center shadow-lg border-4 border-amber-200 transition-transform hover:scale-105">
+              <div class="text-4xl sm:text-5xl mb-1">🧴</div>
+              <div class="font-title text-base sm:text-xl">ANORGANIK</div>
+              <div class="text-xs opacity-90 hidden sm:block">Plastik, Kaleng, Kertas</div>
+            </div>
+            <div ondragover="event.preventDefault()" ondrop="handleSimDrop(event, 'residu')" onclick="dropSimTrashTo('residu')"
+                 class="cursor-pointer bg-rose-500 hover:bg-rose-600 text-white p-4 sm:p-5 rounded-3xl text-center shadow-lg border-4 border-rose-300 transition-transform hover:scale-105">
+              <div class="text-4xl sm:text-5xl mb-1">🩹</div>
+              <div class="font-title text-base sm:text-xl">RESIDU</div>
+              <div class="text-xs opacity-90 hidden sm:block">Popok, Tisu, Masker</div>
+            </div>
+          </div>
+
+          <div id="sim1-feedback" class="text-center font-bold text-sm sm:text-base text-slate-700"></div>
+        </div>
+      `;
+    }
+
+    function selectSimTrash(id) {
+      playSFX('click');
+      simState.selectedTrashId = id;
+      renderSimulasi1Sampah(document.getElementById('simulasi-content-area'));
+    }
+
+    function handleSimDragStart(e, id) {
+      simState.selectedTrashId = id;
+      e.dataTransfer.setData('text/plain', id);
+    }
+
+    function handleSimDrop(e, binType) {
+      e.preventDefault();
+      dropSimTrashTo(binType);
+    }
+
+    function dropSimTrashTo(binType) {
+      if (!simState.selectedTrashId) {
+        showModal('Pilih Sampah Dulu', 'Klik atau seret salah satu gambar sampah di atas terlebih dahulu ya!', '👆');
+        return;
+      }
+      const item = simState.trashItems.find(t => t.id === simState.selectedTrashId);
+      if (!item) return;
+
+      if (item.type === binType) {
+        playSFX('correct');
+        item.sorted = true;
+        simState.selectedTrashId = null;
+        renderSimulasi1Sampah(document.getElementById('simulasi-content-area'));
+        const fb = document.getElementById('sim1-feedback');
+        if (fb) fb.innerHTML = `<span class="text-emerald-700">✅ Benar! ${item.name} masuk ke tong ${binType.toUpperCase()}.</span>`;
+      } else {
+        playSFX('wrong');
+        const fb = document.getElementById('sim1-feedback');
+        if (fb) fb.innerHTML = `<span class="text-rose-600">❌ Ups! ${item.name} bukan sampah ${binType.toUpperCase()}. Coba pilih tong lain!</span>`;
+      }
+    }
+
+    function resetSim1() {
+      simState.trashItems.forEach(t => t.sorted = false);
+      simState.selectedTrashId = null;
+      renderSimulasi1Sampah(document.getElementById('simulasi-content-area'));
+    }
+
+    // SIMULASI 2: PENCEMARAN AIR
+    function renderSimulasi2Air(area) {
+      const pol = simState.waterPollution;
+      const isClean = pol <= 30;
+      const isModerate = pol > 30 && pol <= 65;
+      const waterColor = isClean ? '#3498db' : isModerate ? '#7f8c8d' : '#4e342e';
+      const statusText = isClean
+        ? 'Air Sungai Jernih & Sehat! Ikan berenang gembira dan air dapat dimanfaatkan.'
+        : isModerate
+          ? 'Air Mulai Keruh! Sebagian ikan mulai stres karena limbah detergen dan sampah.'
+          : 'Pencemaran Berat! Air hitam berbau menyengat dan banyak ikan mati keracunan.';
+      const narasi = 'Simulasi 2: Pencemaran Air. Tekan tombol buang limbah untuk melihat dampak polusi terhadap sungai dan ikan, lalu tekan tombol bersihkan sungai untuk memulihkan ekosistem air.';
+      currentNarrationText = narasi;
+
+      area.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-2xl font-title text-sky-700">💧 Simulasi Pencemaran Air Sungai</h3>
+              <p class="text-sm text-slate-600 font-semibold">Amati perubahan warna air dan kehidupan ikan saat limbah masuk vs saat sungai dibersihkan!</p>
+            </div>
+            <button onclick="speakText('${narasi}')" class="btn-3d btn-yellow px-3.5 py-2 text-sm"><i class="fas fa-volume-up mr-1"></i>Suara</button>
+          </div>
+
+          <!-- Visual Sungai Interaktif -->
+          <div class="rounded-3xl overflow-hidden border-4 border-sky-300 shadow-inner bg-sky-100 p-4">
+            <svg viewBox="0 0 500 200" class="w-full max-h-60 mx-auto">
+              <!-- Tepi Sungai -->
+              <rect x="0" y="0" width="500" height="75" fill="#a3e4d7"/>
+              <text x="30" y="55" font-size="34">🌳</text>
+              <text x="415" y="55" font-size="34">🏡</text>
+              <!-- Air Sungai -->
+              <rect x="0" y="75" width="500" height="125" fill="${waterColor}" style="transition: fill 0.5s ease"/>
+              ${isClean ? `
+                <text x="80" y="135" font-size="30" class="animate-cloud">🐟</text>
+                <text x="230" y="165" font-size="30" class="animate-float">🐠</text>
+                <text x="370" y="130" font-size="28" class="animate-cloud">🦐</text>
+              ` : isModerate ? `
+                <text x="110" y="140" font-size="28">🧴</text>
+                <text x="260" y="150" font-size="28">🐟</text>
+                <text x="360" y="130" font-size="28">🛍️</text>
+              ` : `
+                <text x="90" y="135" font-size="30">🛢️</text>
+                <text x="210" y="155" font-size="30">☠️🐟</text>
+                <text x="340" y="130" font-size="30">🧴🛍️</text>
+              `}
+            </svg>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-white/90 p-3 rounded-2xl">
+              <span class="font-extrabold text-sm sm:text-base ${isClean ? 'text-emerald-700' : isModerate ? 'text-amber-700' : 'text-rose-700'}">
+                Tingkat Pencemaran: ${pol}% — ${statusText}
+              </span>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi -->
+          <div class="grid sm:grid-cols-2 gap-3">
+            <button onclick="changeWaterPollution(35)" class="btn-3d btn-red py-3.5 px-4 text-base flex items-center justify-center gap-2">
+              <i class="fas fa-trash-alt"></i> Buang Limbah & Sampah (+35%)
+            </button>
+            <button onclick="changeWaterPollution(-35)" class="btn-3d btn-green py-3.5 px-4 text-base flex items-center justify-center gap-2">
+              <i class="fas fa-hand-sparkles"></i> Bersihkan & Tanam Eceng Gondok (-35%)
+            </button>
+          </div>
+
+          <!-- Perbandingan Sebelum vs Sesudah -->
+          <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-rose-50 border-2 border-rose-200 p-3.5 rounded-2xl">
+              <strong class="text-rose-800 block mb-1">Dampak Sungai Tercemar:</strong>
+              Air berubah hitam, berbau busuk, kadar oksigen air turun drastis sehingga ikan mati dan warga kesulitan air bersih.
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-200 p-3.5 rounded-2xl">
+              <strong class="text-emerald-800 block mb-1">Manfaat Sungai Bersih:</strong>
+              Ekosistem air lestari, ikan berkembang biak dengan baik, serta sungai terhindar dari penyumbatan penyebab banjir.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeWaterPollution(delta) {
+      simState.waterPollution = Math.max(0, Math.min(100, simState.waterPollution + delta));
+      if (delta > 0) playSFX('wrong');
+      else {
+        playSFX('correct');
+        if (simState.waterPollution <= 20 && !appState.progress.simulasiDone[1]) {
+          appState.progress.simulasiDone[1] = true;
+          saveProgress();
+        }
+      }
+      renderSimulasi2Air(document.getElementById('simulasi-content-area'));
+    }
+
+    // SIMULASI 3: DAMPAK PENEBANGAN POHON
+    function renderSimulasi3Penebangan(area) {
+      const trees = simState.treesCount;
+      const temp = 26 + (8 - trees) * 1.5; // Suhu naik jika pohon berkurang
+      const danger = trees <= 3;
+      const narasi = 'Simulasi 3: Dampak Penebangan Pohon. Coba tekan tombol tebang pohon dan lihat bagaimana suhu udara meningkat serta bahaya tanah longsor saat hujan turun.';
+      currentNarrationText = narasi;
+
+      area.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-2xl font-title text-amber-700">🪓 Simulasi Dampak Penebangan Pohon</h3>
+              <p class="text-sm text-slate-600 font-semibold">Lihat pengaruh jumlah pohon di bukit terhadap suhu udara dan ketahanan tanah saat hujan!</p>
+            </div>
+            <button onclick="speakText('${narasi}')" class="btn-3d btn-yellow px-3.5 py-2 text-sm"><i class="fas fa-volume-up mr-1"></i>Suara</button>
+          </div>
+
+          <div class="rounded-3xl p-5 border-4 ${danger ? 'bg-amber-100 border-rose-400' : 'bg-emerald-50 border-emerald-300'} transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="bg-white px-3 py-1 rounded-xl font-extrabold text-sm text-slate-800 shadow-sm">
+                🌲 Pohon Tersisa: ${trees} / 8
+              </span>
+              <span class="bg-white px-3 py-1 rounded-xl font-extrabold text-sm ${temp > 32 ? 'text-rose-600' : 'text-emerald-700'} shadow-sm">
+                🌡️ Suhu Lingkungan: ${temp.toFixed(1)}°C
+              </span>
+              <span class="bg-white px-3 py-1 rounded-xl font-extrabold text-sm ${danger ? 'text-rose-600' : 'text-sky-700'} shadow-sm">
+                ${danger ? '⚠️ Rawan Banjir & Longsor!' : '✅ Daerah Resapan Aman'}
+              </span>
+            </div>
+
+            <!-- Visual Bukit & Pohon -->
+            <div class="bg-gradient-to-b from-sky-200 to-amber-100 rounded-2xl p-4 text-center min-h-[140px] flex flex-col justify-between">
+              <div class="text-2xl tracking-widest">
+                ${simState.isRaining ? '🌧️ 🌧️ 🌧️ 🌧️ 🌧️' : '☀️ ☁️ ☁️'}
+              </div>
+              <div class="flex flex-wrap justify-center gap-3 my-2 text-4xl">
+                ${Array.from({ length: 8 }).map((_, i) => i < trees ? '<span class="animate-tree">🌳</span>' : '<span>🪵</span>').join('')}
+              </div>
+              <div class="font-bold text-sm p-2 rounded-xl ${
+                simState.isRaining && danger
+                  ? 'bg-rose-600 text-white animate-pulse'
+                  : simState.isRaining
+                    ? 'bg-sky-600 text-white'
+                    : 'bg-white/80 text-slate-700'
+              }">
+                ${simState.isRaining && danger
+                  ? '🚨 BAHAYA! Hujan deras di bukit gundul menyebabkan EROSI & TANAH LONGSOR ke pemukiman!'
+                  : simState.isRaining
+                    ? '💧 Hujan lebat diserap dengan baik oleh akar-akar pohon sehingga lingkungan tetap aman!'
+                    : 'Gunakan tombol di bawah untuk menebang pohon atau menurunkan hujan.'}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <button onclick="updateTrees(-2)" class="btn-3d btn-red py-3 px-4 text-sm sm:text-base">
+              🪓 Tebang 2 Pohon
+            </button>
+            <button onclick="toggleSimRain()" class="btn-3d btn-blue py-3 px-4 text-sm sm:text-base">
+              🌧️ ${simState.isRaining ? 'Hentikan Hujan' : 'Turunkan Hujan Deras'}
+            </button>
+            <button onclick="updateTrees(8)" class="btn-3d btn-green py-3 px-4 text-sm sm:text-base">
+              🌱 Tanam Kembali Semua
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateTrees(delta) {
+      simState.treesCount = Math.max(0, Math.min(8, simState.treesCount + delta));
+      if (delta < 0) playSFX('wrong');
+      else playSFX('correct');
+      if (!appState.progress.simulasiDone[2]) {
+        appState.progress.simulasiDone[2] = true;
+        saveProgress();
+      }
+      renderSimulasi3Penebangan(document.getElementById('simulasi-content-area'));
+    }
+
+    function toggleSimRain() {
+      simState.isRaining = !simState.isRaining;
+      playSFX('click');
+      renderSimulasi3Penebangan(document.getElementById('simulasi-content-area'));
+    }
+
+    // SIMULASI 4: PENGHIJAUAN LINGKUNGAN
+    function renderSimulasi4Penghijauan(area) {
+      const stage = simState.greeningStage;
+      const stagesInfo = [
+        {
+          title: 'Tahap 0: Lahan Gersang & Tandus',
+          desc: 'Tanah kering, gersang, berdebu, dan tidak ada burung atau kupu-kupu yang singgah.',
+          visual: '🏜️ 🪨 ☀️ 🪨 🏜️',
+          bg: 'from-amber-100 to-orange-100'
+        },
+        {
+          title: 'Tahap 1: Penanaman Bibit Pohon',
+          desc: 'Bibit-bibit pohon mulai ditanam di lubang tanam yang sudah disiapkan.',
+          visual: '🌱 🌱 🌱 ☀️ 🌱 🌱',
+          bg: 'from-lime-100 to-amber-100'
+        },
+        {
+          title: 'Tahap 2: Penyiraman Rutin',
+          desc: 'Bibit disiram air secara teratur sehingga tumbuh menjadi tanaman muda yang segar.',
+          visual: '🌿 💧 🌿 💧 🌿',
+          bg: 'from-sky-100 to-emerald-100'
+        },
+        {
+          title: 'Tahap 3: Pemupukan Kompos & Hutan Asri!',
+          desc: 'Pupuk kompos membuat pohon tumbuh besar dan rimbun! Udara sejuk, burung berkicau, dan Bumi tersenyum.',
+          visual: '🌳 🦋 🌺 🌳 🐦 🌻 🌳',
+          bg: 'from-emerald-200 to-teal-200'
+        }
+      ];
+
+      const current = stagesInfo[stage];
+      const narasi = 'Simulasi 4: Penghijauan Lingkungan. Lakukan langkah penghijauan secara berurutan mulai dari menanam bibit, menyiram air, hingga memberi pupuk kompos untuk mengubah lahan tandus menjadi hutan asri.';
+      currentNarrationText = narasi;
+
+      area.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-2xl font-title text-emerald-700">🌱 Simulasi Penghijauan Lingkungan</h3>
+              <p class="text-sm text-slate-600 font-semibold">Ubah lahan gersang menjadi taman hijau yang rindang dengan 3 langkah perawatan!</p>
+            </div>
+            <button onclick="speakText('${narasi}')" class="btn-3d btn-yellow px-3.5 py-2 text-sm"><i class="fas fa-volume-up mr-1"></i>Suara</button>
+          </div>
+
+          <div class="rounded-3xl p-6 bg-gradient-to-b ${current.bg} border-4 border-emerald-300 text-center space-y-3 transition-all">
+            <span class="inline-block bg-white px-4 py-1 rounded-full font-title text-emerald-800 text-base shadow-sm">
+              ${current.title}
+            </span>
+            <div class="text-5xl sm:text-6xl py-4 tracking-wider animate-float">
+              ${current.visual}
+            </div>
+            <p class="font-bold text-slate-800 max-w-xl mx-auto text-sm sm:text-base bg-white/80 p-3 rounded-2xl">
+              ${current.desc}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button onclick="setGreeningStage(1)" class="btn-3d ${stage >= 1 ? 'btn-green' : 'btn-blue'} py-3 px-3 text-sm">
+              1️⃣ Tanam Bibit
+            </button>
+            <button onclick="setGreeningStage(2)" class="btn-3d ${stage >= 2 ? 'btn-green' : 'btn-blue'} py-3 px-3 text-sm">
+              2️⃣ Siram Air
+            </button>
+            <button onclick="setGreeningStage(3)" class="btn-3d ${stage >= 3 ? 'btn-green' : 'btn-blue'} py-3 px-3 text-sm">
+              3️⃣ Beri Kompos
+            </button>
+            <button onclick="setGreeningStage(0)" class="btn-3d btn-white py-3 px-3 text-sm">
+              🔄 Reset Lahan
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setGreeningStage(target) {
+      if (target === 0) {
+        simState.greeningStage = 0;
+        playSFX('click');
+      } else if (target === simState.greeningStage + 1 || target <= simState.greeningStage) {
+        simState.greeningStage = target;
+        playSFX('correct');
+        if (target === 3 && !appState.progress.simulasiDone[3]) {
+          appState.progress.simulasiDone[3] = true;
+          saveProgress();
+        }
+      } else {
+        playSFX('wrong');
+        showModal('Ikuti Urutan Langkah', 'Lakukan langkah penghijauan secara berurutan ya: 1. Tanam Bibit → 2. Siram Air → 3. Beri Kompos.', '🌱');
+        return;
+      }
+      renderSimulasi4Penghijauan(document.getElementById('simulasi-content-area'));
+    }
+
+    // =========================================================================
+    // 10. MENU PRAKTIKUM (3 PRAKTIKUM + SIMULASI VISUAL + PENGAMATAN & REFLEKSI)
+    // =========================================================================
+    const PRAKTIKUM_DATA = [
+      {
+        title: 'Praktikum 1: Membuat Penyaring Air Sederhana',
+        icon: '🚰',
+        warning: 'PERINGATAN PENTING: Air hasil penyaringan sederhana ini HANYA jernih secara fisik untuk menyiram tanaman atau mencuci, dan TIDAK BOLEH DIMINUM karena belum melalui proses perebusan/sterilisasi kuman!',
+        tujuan: 'Memahami cara kerja lapisan penyaring alami (kerikil, pasir, arang, kapas) dalam menjernihkan air keruh.',
+        alatBahan: [
+          '1 botol plastik bekas ukuran 1,5 liter (dipotong bagian bawahnya)',
+          'Kapas atau tisu tebal secukupnya',
+          'Pasir bersih yang sudah dicuci',
+          'Arang kayu/batok kelapa (penyerap bau)',
+          'Kerikil kecil dan batu sedang yang bersih',
+          'Wadah penampung air bening & sampel air keruh'
+        ],
+        langkah: [
+          'Balikkan botol plastik bekas sehingga tutup botol menghadap ke bawah (buka tutup botolnya).',
+          'Susun lapisan dari bawah ke atas: Kapas tebal paling bawah → Arang → Pasir bersih → Kerikil kecil → Batu sedang paling atas.',
+          'Letakkan botol penyaring di atas gelas atau wadah penampung yang bersih.',
+          'Tuangkan air keruh secara perlahan dari bagian atas botol.',
+          'Amati tetesan air yang keluar dari mulut botol ke dalam wadah penampung.'
+        ],
+        kesimpulan: 'Lapisan kerikil, pasir, arang, dan kapas mampu menyaring kotoran padat dan mengurangi bau sehingga air keruh berubah menjadi lebih jernih.',
+        refleksiPrompt: 'Mengapa air hasil penyaringan sederhana tidak boleh langsung diminum meskipun terlihat jernih?'
+      },
+      {
+        title: 'Praktikum 2: Menanam Tanaman dengan Pot Botol Bekas',
+        icon: '🪴',
+        warning: null,
+        tujuan: 'Menerapkan prinsip Reuse (menggunakan kembali) sampah botol plastik menjadi pot tanaman yang bermanfaat dan memperindah lingkungan.',
+        alatBahan: [
+          '1 botol plastik bekas ukuran 1,5 liter',
+          'Gunting atau cutter (gunakan dengan pendampingan guru/orang tua)',
+          'Paku kecil untuk membuat lubang drainase air',
+          'Tanah subur dicampur pupuk kompos',
+          'Bibit tanaman hias, cabai, atau kangkung',
+          'Cat air / spidol warna untuk menghias pot'
+        ],
+        langkah: [
+          'Cuci bersih botol plastik bekas lalu potong bagian tengah botol secara mendatar.',
+          'Buat 4–5 lubang kecil di bagian dasar botol agar kelebihan air siraman dapat mengalir keluar.',
+          'Hias bagian luar botol menggunakan cat atau spidol warna agar menarik.',
+          'Masukkan campuran tanah subur dan kompos hingga 3/4 tinggi pot.',
+          'Tanam bibit tanaman dengan hati-hati, padatkan tanah di sekitar akar, dan siram secukupnya.'
+        ],
+        kesimpulan: 'Botol plastik bekas yang biasanya mencemari lingkungan dapat diubah menjadi pot tanaman yang berguna sekaligus menambah ruang hijau.',
+        refleksiPrompt: 'Bagaimana perasaanmu setelah berhasil mengubah botol bekas menjadi pot tanaman yang indah?'
+      },
+      {
+        title: 'Praktikum 3: Memilah Sampah Organik, Anorganik, dan Residu',
+        icon: '♻️',
+        warning: null,
+        tujuan: 'Melatih keterampilan siswa dalam mengidentifikasi dan memilah sampah di lingkungan sekolah dan rumah sesuai jenisnya.',
+        alatBahan: [
+          '3 buah tempat sampah atau kardus bekas berlabel: Organik (Hijau), Anorganik (Kuning), dan Residu (Merah)',
+          'Sarung tangan plastik atau penjepit sampah agar higienis',
+          'Berbagai sampah yang ditemukan di sekitar kelas/halaman sekolah',
+          'Sabun cuci tangan dan air mengalir setelah kegiatan'
+        ],
+        langkah: [
+          'Siapkan tiga wadah berlabel Organik, Anorganik, dan Residu di area pengamatan.',
+          'Gunakan sarung tangan, lalu kumpulkan sampah yang ada di sekitar halaman sekolah.',
+          'Amati setiap jenis sampah dan masukkan ke wadah yang sesuai kategorinya.',
+          'Hitung jumlah masing-masing jenis sampah dan catat dalam tabel pengamatan.',
+          'Cuci tangan menggunakan sabun hingga bersih setelah selesai praktik.'
+        ],
+        kesimpulan: 'Sampah di sekitar kita terdiri atas organik, anorganik, dan residu. Pemilahan memudahkan pembuatan kompos dan proses daur ulang.',
+        refleksiPrompt: 'Jenis sampah apa yang paling banyak kamu temukan di sekitar sekolah, dan bagaimana cara menguranginya?'
+      }
+    ];
+
+    let filterDemoRunning = false;
+
+    function renderPraktikumPage(container) {
+      const idx = appState.activePraktikumIndex;
+      const p = PRAKTIKUM_DATA[idx];
+      const notes = appState.praktikumNotes[idx];
+      currentNarrationText = `${p.title}. Tujuan praktikum: ${p.tujuan}`;
+
+      container.innerHTML = `
+        <div class="page-enter space-y-5">
+          <!-- Tab 3 Praktikum -->
+          <div class="clay-card p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-xl sm:text-2xl font-title text-teal-700"><i class="fas fa-microscope mr-2"></i>Lembar Kegiatan Praktikum IPAS</h2>
+              <span class="text-xs font-extrabold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">
+                Tersimpan: ${appState.progress.praktikumDone.filter(Boolean).length} / 3 Praktikum
+              </span>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              ${PRAKTIKUM_DATA.map((item, i) => `
+                <button onclick="navigateTo('praktikum', ${i})" class="p-3 rounded-2xl font-bold text-xs sm:text-sm border-2 transition-all flex items-center justify-center gap-2 ${
+                  i === idx
+                    ? 'bg-teal-500 text-white border-teal-600 shadow-md'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50'
+                }">
+                  <span class="text-xl">${item.icon}</span>
+                  <span>Praktikum ${i + 1}</span>
+                  ${appState.progress.praktikumDone[i] ? '<i class="fas fa-check-circle text-amber-300"></i>' : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Detail Praktikum -->
+          <div class="clay-card p-5 sm:p-7 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4">
+              <h3 class="text-2xl sm:text-3xl font-title text-slate-800">${p.icon} ${p.title}</h3>
+              <button onclick="speakText(currentNarrationText)" class="btn-3d btn-yellow px-4 py-2.5 text-sm"><i class="fas fa-volume-up mr-1"></i>Dengarkan Tujuan</button>
+            </div>
+
+            ${p.warning ? `
+              <div class="bg-rose-100 border-4 border-rose-500 rounded-2xl p-4 flex items-start gap-3 text-rose-900">
+                <div class="text-3xl shrink-0">🚫🚰</div>
+                <div>
+                  <div class="font-title text-lg text-rose-700">PERINGATAN KESELAMATAN!</div>
+                  <p class="font-bold text-sm sm:text-base">${p.warning}</p>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Tujuan & Alat Bahan -->
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                <h4 class="font-title text-lg text-sky-800 mb-2">🎯 Tujuan Praktikum</h4>
+                <p class="text-sm sm:text-base text-slate-700 font-semibold">${p.tujuan}</p>
+
+                <h4 class="font-title text-lg text-emerald-800 mt-4 mb-2">🧰 Alat dan Bahan</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700 font-semibold">
+                  ${p.alatBahan.map(ab => `<li>${ab}</li>`).join('')}
+                </ul>
+              </div>
+
+              <!-- Animasi Simulasi Visual Praktikum -->
+              <div class="bg-gradient-to-b from-emerald-50 to-sky-50 border-2 border-emerald-200 rounded-2xl p-4 flex flex-col items-center justify-between">
+                <h4 class="font-title text-lg text-emerald-800 mb-2">🎬 Ilustrasi & Simulasi Cara Kerja</h4>
+                ${idx === 0 ? `
+                  <svg viewBox="0 0 260 220" class="w-56 h-48">
+                    <!-- Botol Terbalik -->
+                    <path d="M80 20 L180 20 L180 135 L145 165 L145 180 L115 180 L115 165 L80 135 Z" fill="#ffffff" stroke="#3498db" stroke-width="3"/>
+                    <!-- Lapisan -->
+                    <rect x="83" y="35" width="94" height="22" fill="#95a5a6"/><text x="108" y="50" font-size="10" fill="#fff" font-weight="bold">Kerikil</text>
+                    <rect x="83" y="57" width="94" height="25" fill="#f4d03f"/><text x="112" y="73" font-size="10" fill="#333" font-weight="bold">Pasir</text>
+                    <rect x="83" y="82" width="94" height="25" fill="#2c3e50"/><text x="110" y="98" font-size="10" fill="#fff" font-weight="bold">Arang</text>
+                    <rect x="83" y="107" width="94" height="26" fill="#ecf0f1"/><text x="110" y="124" font-size="10" fill="#333" font-weight="bold">Kapas</text>
+                    <!-- Tetes Air Jernih -->
+                    <circle id="filter-drop" cx="130" cy="188" r="5" fill="#3498db" class="animate-bounce"/>
+                    <!-- Gelas Penampung -->
+                    <rect x="100" y="192" width="60" height="25" rx="4" fill="#d6eaf8" stroke="#2980b9" stroke-width="2"/>
+                  </svg>
+                  <p class="text-xs text-center font-bold text-slate-600 mt-1">Air keruh melewati Kerikil → Pasir → Arang → Kapas menjadi jernih!</p>
+                ` : idx === 1 ? `
+                  <svg viewBox="0 0 260 210" class="w-56 h-48">
+                    <rect x="90" y="105" width="80" height="85" rx="12" fill="#85c1e9" stroke="#2980b9" stroke-width="3"/>
+                    <rect x="93" y="125" width="74" height="62" rx="8" fill="#6e2c00"/>
+                    <g class="animate-tree">
+                      <path d="M130 125 L130 75" stroke="#27ae60" stroke-width="6" stroke-linecap="round"/>
+                      <ellipse cx="112" cy="85" rx="18" ry="10" fill="#2ecc71"/>
+                      <ellipse cx="148" cy="85" rx="18" ry="10" fill="#2ecc71"/>
+                      <circle cx="130" cy="65" r="14" fill="#f1c40f"/>
+                    </g>
+                    <text x="55" y="195" font-size="11" font-weight="bold" fill="#1e8449">Pot Botol Bekas + Kompos</text>
+                  </svg>
+                  <p class="text-xs text-center font-bold text-slate-600 mt-1">Lubang kecil di bawah botol menjaga akar tidak busuk.</p>
+                ` : `
+                  <div class="text-center py-4 space-y-2">
+                    <div class="text-5xl">🧤 ➡️ 🍂🧴🩹 ➡️ 🗑️</div>
+                    <p class="text-xs font-bold text-slate-700 px-3">Gunakan sarung tangan, pilah sampah ke 3 wadah berbeda, lalu cuci tangan pakai sabun!</p>
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <!-- Langkah Kerja -->
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
+              <h4 class="font-title text-lg text-amber-800 mb-3">📋 Langkah Kerja Praktikum</h4>
+              <ol class="space-y-2">
+                ${p.langkah.map((step, sIdx) => `
+                  <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700 font-semibold">
+                    <span class="w-7 h-7 rounded-full bg-amber-400 text-slate-900 font-title flex items-center justify-center shrink-0 text-sm">${sIdx + 1}</span>
+                    <span>${step}</span>
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+
+            <!-- Tabel Pengamatan & Refleksi Interaktif -->
+            <div class="bg-white border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 space-y-4">
+              <h4 class="font-title text-lg text-emerald-800">✍️ Tabel Hasil Pengamatan & Refleksi Siswa</h4>
+              <div class="overflow-x-auto rounded-xl border border-emerald-200">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead class="bg-emerald-100 text-emerald-900 font-title">
+                    <tr>
+                      <th class="p-3 border-b border-emerald-200 w-1/3">Aspek yang Diamati</th>
+                      <th class="p-3 border-b border-emerald-200">Hasil Pengamatan Siswa</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-3 font-bold text-slate-700 bg-emerald-50/40 align-top">
+                        ${idx === 0 ? 'Perubahan warna & kejernihan air sebelum vs sesudah disaring' : idx === 1 ? 'Kondisi botol bekas, lubang air, dan kesegaran tanaman' : 'Jumlah & jenis sampah yang berhasil dipilah di sekitar sekolah'}
+                      </td>
+                      <td class="p-2">
+                        <textarea id="prak-obs-input" rows="3" placeholder="Tuliskan hasil pengamatanmu secara lengkap di kolom tabel ini..." class="w-full p-2.5 rounded-xl border-2 border-slate-300 focus:border-emerald-500 focus:outline-none text-sm font-semibold">${notes.pengamatan}</textarea>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200">
+                <strong class="text-emerald-800 text-sm">📌 Kesimpulan Materi:</strong>
+                <p class="text-sm text-slate-700 mt-1">${p.kesimpulan}</p>
+              </div>
+              <div>
+                <label class="block text-sm font-extrabold text-slate-700 mb-1">2. Pertanyaan Refleksi: ${p.refleksiPrompt}</label>
+                <textarea id="prak-ref-input" rows="2" placeholder="Tuliskan jawaban refleksimu di sini..." class="w-full p-3 rounded-xl border-2 border-slate-300 focus:border-emerald-500 focus:outline-none text-sm font-semibold">${notes.refleksi}</textarea>
+              </div>
+              <button onclick="savePraktikumNote(${idx})" class="btn-3d btn-green px-6 py-3 text-base">
+                <i class="fas fa-save mr-2"></i>Simpan Hasil Praktikum
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function savePraktikumNote(idx) {
+      const obs = document.getElementById('prak-obs-input').value.trim();
+      const ref = document.getElementById('prak-ref-input').value.trim();
+      if (!obs || !ref) {
+        playSFX('wrong');
+        showModal('Lengkapi Catatan', 'Isi dulu hasil pengamatan dan jawaban refleksimu sebelum menyimpan ya!', '✍️');
+        return;
+      }
+      appState.praktikumNotes[idx] = { pengamatan: obs, refleksi: ref };
+      appState.progress.praktikumDone[idx] = true;
+      saveProgress();
+      playSFX('win');
+      showModal('Hasil Praktikum Tersimpan!', `Hebat! Catatan Praktikum ${idx + 1} berhasil disimpan ke progres belajarmu.`, '🔬');
+      renderPraktikumPage(document.getElementById('app-container'));
+    }
+
+    // =========================================================================
+    // 11. MENU GAME (3 GAME EDUKATIF LENGKAP DENGAN SKOR, BINTANG, & AUDIO)
+    // =========================================================================
+    let gameTimerInterval = null;
+
+    function clearGameTimers() {
+      if (gameTimerInterval) {
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = null;
+      }
+    }
+
+    function renderGamePage(container) {
+      clearGameTimers();
+      const idx = appState.activeGameIndex;
+      const games = [
+        { title: 'Game 1: Bersihkan Bumi', icon: '🧹', desc: 'Tangkap sampah berserakan sebelum waktu habis!' },
+        { title: 'Game 2: Pilah Sampah', icon: '♻️', desc: 'Seret (Drag & Drop) sampah ke tong yang tepat!' },
+        { title: 'Game 3: Kuis Pahlawan Bumi', icon: '⚡', desc: 'Jawab cepat tantangan lingkungan berbatas waktu!' }
+      ];
+
+      container.innerHTML = `
+        <div class="page-enter space-y-5">
+          <!-- Pilihan 3 Game -->
+          <div class="clay-card p-4">
+            <h2 class="text-xl sm:text-2xl font-title text-amber-600 mb-3"><i class="fas fa-gamepad mr-2"></i>Arena Permainan Pahlawan Bumi</h2>
+            <div class="grid sm:grid-cols-3 gap-3">
+              ${games.map((g, i) => `
+                <button onclick="navigateTo('game', ${i})" class="p-3.5 rounded-2xl text-left border-2 transition-all ${
+                  i === idx
+                    ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-white border-amber-600 shadow-md'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
+                }">
+                  <div class="flex items-center justify-between">
+                    <span class="text-2xl">${g.icon}</span>
+                    <span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${i === idx ? 'bg-white/25 text-white' : 'bg-amber-100 text-amber-800'}">
+                      Rekor: ${appState.progress.gameBestScores[i]}
+                    </span>
+                  </div>
+                  <div class="font-title text-base sm:text-lg mt-1">${g.title}</div>
+                  <div class="text-xs opacity-90">${g.desc}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Arena Game Aktif -->
+          <div id="game-arena-box" class="clay-card p-5 sm:p-7"></div>
+        </div>
+      `;
+
+      const arena = document.getElementById('game-arena-box');
+      if (idx === 0) initGame1BersihkanBumi(arena);
+      if (idx === 1) initGame2PilahSampah(arena);
+      if (idx === 2) initGame3KuisPahlawan(arena);
+    }
+
+    // GAME 1: BERSIHKAN BUMI (Kumpulkan sampah dari taman/sungai & masukkan ke tempat sampah yang benar)
+    function initGame1BersihkanBumi(arena) {
+      let score = 0;
+      let timeLeft = 35;
+      let collectedTrash = null;
+      const itemsPool = [
+        { emoji: '🧴', label: 'Botol Plastik', cat: 'anorganik' },
+        { emoji: '🥫', label: 'Kaleng Bekas', cat: 'anorganik' },
+        { emoji: '🍌', label: 'Kulit Pisang', cat: 'organik' },
+        { emoji: '🍂', label: 'Daun Kering', cat: 'organik' },
+        { emoji: '😷', label: 'Masker Bekas', cat: 'residu' },
+        { emoji: '🧷', label: 'Popok Bekas', cat: 'residu' }
+      ];
+
+      currentNarrationText = 'Game 1: Bersihkan Bumi. Klik sampah yang berserakan di taman untuk mengambilnya, lalu klik tempat sampah yang benar di bagian bawah!';
+
+      arena.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-2xl font-title text-emerald-700">🧹 Game 1: Bersihkan Bumi</h3>
+              <p class="text-xs sm:text-sm font-bold text-slate-600">Langkah 1: Klik sampah di taman untuk mengambilnya • Langkah 2: Masukkan ke tong sampah yang benar!</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="speakText(currentNarrationText)" class="btn-3d btn-yellow px-3 py-2 text-sm"><i class="fas fa-volume-up"></i></button>
+              <span class="bg-amber-100 text-amber-800 font-title px-4 py-2 rounded-2xl text-lg">Skor: <span id="g1-score">0</span></span>
+              <span class="bg-sky-100 text-sky-800 font-title px-4 py-2 rounded-2xl text-lg">⏱️ <span id="g1-time">35</span>d</span>
+            </div>
+          </div>
+
+          <!-- Status Sampah di Tangan -->
+          <div id="g1-hand-status" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-2.5 text-center font-bold text-sm text-amber-900">
+            👆 Klik salah satu sampah di taman bawah ini untuk dikumpulkan!
+          </div>
+
+          <!-- Area Taman & Sungai -->
+          <div id="g1-board" class="relative w-full h-56 sm:h-64 rounded-3xl bg-gradient-to-b from-sky-200 via-emerald-100 to-emerald-300 border-4 border-emerald-400 overflow-hidden select-none">
+            <div class="absolute bottom-2 left-4 text-3xl opacity-75">🌳</div>
+            <div class="absolute top-3 right-6 text-3xl opacity-80">☀️</div>
+            <div class="absolute bottom-2 right-4 text-3xl opacity-75">🌲</div>
+            <div id="g1-items-layer" class="w-full h-full relative"></div>
+          </div>
+
+          <!-- 3 Tempat Sampah Tujuan -->
+          <div class="grid grid-cols-3 gap-3">
+            <button onclick="depositGame1Trash('organik')" class="btn-3d btn-green py-3.5 px-2 text-center flex flex-col items-center">
+              <span class="text-2xl sm:text-3xl">🌿</span>
+              <span class="text-xs sm:text-base">TONG ORGANIK</span>
+            </button>
+            <button onclick="depositGame1Trash('anorganik')" class="btn-3d btn-yellow py-3.5 px-2 text-center flex flex-col items-center">
+              <span class="text-2xl sm:text-3xl">🧴</span>
+              <span class="text-xs sm:text-base">TONG ANORGANIK</span>
+            </button>
+            <button onclick="depositGame1Trash('residu')" class="btn-3d btn-red py-3.5 px-2 text-center flex flex-col items-center">
+              <span class="text-2xl sm:text-3xl">🩹</span>
+              <span class="text-xs sm:text-base">TONG RESIDU</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      function spawnBatch() {
+        const layer = document.getElementById('g1-items-layer');
+        if (!layer) return;
+        layer.innerHTML = '';
+        for (let i = 0; i < 4; i++) {
+          const item = itemsPool[Math.floor(Math.random() * itemsPool.length)];
+          const btn = document.createElement('button');
+          btn.className = 'absolute bg-white/95 hover:scale-110 active:scale-95 rounded-2xl p-2.5 shadow-lg border-2 border-slate-200 transition-transform flex flex-col items-center';
+          btn.style.left = `${8 + (i * 22) + Math.random() * 5}%`;
+          btn.style.top = `${15 + Math.random() * 48}%`;
+          btn.innerHTML = `<span class="text-3xl sm:text-4xl">${item.emoji}</span><span class="text-[11px] font-extrabold text-slate-700">${item.label}</span>`;
+          btn.onclick = () => {
+            playSFX('click');
+            collectedTrash = { ...item, el: btn };
+            const handEl = document.getElementById('g1-hand-status');
+            if (handEl) {
+              handEl.innerHTML = `✊ Kamu memegang: <span class="text-lg">${item.emoji}</span> <strong>${item.label}</strong> — Sekarang klik Tong Sampah yang benar di bawah!`;
+            }
+          };
+          layer.appendChild(btn);
+        }
+      }
+
+      window.depositGame1Trash = (binCat) => {
+        const handEl = document.getElementById('g1-hand-status');
+        if (!collectedTrash) {
+          playSFX('wrong');
+          if (handEl) handEl.innerHTML = '⚠️ Ambil dulu sampahnya di taman sebelum dimasukkan ke tong!';
+          return;
+        }
+        if (collectedTrash.cat === binCat) {
+          playSFX('correct');
+          score += 15;
+          if (collectedTrash.el) collectedTrash.el.remove();
+          collectedTrash = null;
+          if (handEl) handEl.innerHTML = '✅ Hebat! Sampah masuk ke tempat yang benar (+15 poin). Ambil sampah lainnya!';
+        } else {
+          playSFX('wrong');
+          score = Math.max(0, score - 5);
+          if (handEl) handEl.innerHTML = `❌ Salah tong! ${collectedTrash.label} bukan sampah ${binCat.toUpperCase()}. Coba masukkan ke tong yang tepat!`;
+        }
+        const scEl = document.getElementById('g1-score');
+        if (scEl) scEl.textContent = score;
+        const layer = document.getElementById('g1-items-layer');
+        if (layer && layer.children.length === 0) {
+          spawnBatch();
+        }
+      };
+
+      spawnBatch();
+      gameTimerInterval = setInterval(() => {
+        timeLeft--;
+        const tEl = document.getElementById('g1-time');
+        if (tEl) tEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          renderGameResultScreen(arena, 0, score, 120, 'Game 1: Bersihkan Bumi');
+        }
+      }, 1000);
+    }
+
+    // GAME 2: PILAH SAMPAH (Drag & Drop + Touch/Click support untuk 8 sampah)
+    function initGame2PilahSampah(arena) {
+      const deck = [
+        { name: 'Kulit Semangka', emoji: '🍉', cat: 'organik' },
+        { name: 'Botol Plastik', emoji: '🧴', cat: 'anorganik' },
+        { name: 'Masker Bekas', emoji: '😷', cat: 'residu' },
+        { name: 'Daun Kering', emoji: '🍂', cat: 'organik' },
+        { name: 'Kardus Bekas', emoji: '📦', cat: 'anorganik' },
+        { name: 'Popok Bekas', emoji: '🧷', cat: 'residu' },
+        { name: 'Tulang Ikan', emoji: '🐟', cat: 'organik' },
+        { name: 'Kaleng Soda', emoji: '🥫', cat: 'anorganik' }
+      ];
+      let currentIdx = 0;
+      let score = 0;
+
+      function renderCard() {
+        if (currentIdx >= deck.length) {
+          renderGameResultScreen(arena, 1, score, 80, 'Game 2: Pilah Sampah');
+          return;
+        }
+        const item = deck[currentIdx];
+        arena.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-2xl font-title text-sky-700">♻️ Game 2: Pilah Sampah (Drag & Drop)</h3>
+                <p class="text-xs sm:text-sm font-bold text-slate-600">Seret kartu sampah ke tong di bawah, atau langsung ketuk tong sampah yang sesuai!</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="bg-sky-100 text-sky-800 font-title px-3.5 py-1.5 rounded-2xl">Soal ${currentIdx + 1}/${deck.length}</span>
+                <span class="bg-amber-100 text-amber-800 font-title px-3.5 py-1.5 rounded-2xl">Skor: ${score}</span>
+              </div>
+            </div>
+
+            <!-- Kartu Sampah yang Diseret -->
+            <div class="flex justify-center py-4 bg-gradient-to-b from-sky-50 to-emerald-50 rounded-3xl border-2 border-dashed border-sky-300">
+              <div id="g2-drag-card" draggable="true"
+                   ondragstart="event.dataTransfer.setData('text/plain', '${item.cat}')"
+                   class="draggable-item bg-white px-8 py-5 rounded-3xl shadow-xl border-4 border-amber-400 text-center">
+                <div class="text-6xl mb-2">${item.emoji}</div>
+                <div class="font-title text-xl text-slate-800">${item.name}</div>
+                <div class="text-xs font-bold text-slate-400 mt-1">Seret atau klik tong tujuan</div>
+              </div>
+            </div>
+
+            <!-- 3 Tong Sampah -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5">
+              <button ondragover="event.preventDefault()" ondrop="checkGame2Drop('organik')" onclick="checkGame2Drop('organik')"
+                      class="btn-3d btn-green py-5 px-3 text-center flex flex-col items-center">
+                <span class="text-4xl mb-1">🌿</span>
+                <span class="text-base sm:text-xl">ORGANIK</span>
+              </button>
+              <button ondragover="event.preventDefault()" ondrop="checkGame2Drop('anorganik')" onclick="checkGame2Drop('anorganik')"
+                      class="btn-3d btn-yellow py-5 px-3 text-center flex flex-col items-center">
+                <span class="text-4xl mb-1">🧴</span>
+                <span class="text-base sm:text-xl">ANORGANIK</span>
+              </button>
+              <button ondragover="event.preventDefault()" ondrop="checkGame2Drop('residu')" onclick="checkGame2Drop('residu')"
+                      class="btn-3d btn-red py-5 px-3 text-center flex flex-col items-center">
+                <span class="text-4xl mb-1">🩹</span>
+                <span class="text-base sm:text-xl">RESIDU</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      window.checkGame2Drop = (chosenCat) => {
+        const item = deck[currentIdx];
+        if (item.cat === chosenCat) {
+          playSFX('correct');
+          score += 10;
+        } else {
+          playSFX('wrong');
+        }
+        currentIdx++;
+        renderCard();
+      };
+
+      renderCard();
+    }
+
+    // GAME 3: KUIS PAHLAWAN BUMI (Pertanyaan cepat berbatas waktu)
+    function initGame3KuisPahlawan(arena) {
+      const questions = [
+        { q: 'Pohon menyerap karbon dioksida dan menghasilkan gas penting bagi pernapasan, yaitu...', opts: ['Oksigen', 'Asap', 'Nitrogen cair'], ans: 0 },
+        { q: 'Tindakan menghemat listrik di rumah adalah...', opts: ['Menyalakan TV sepanjang malam', 'Mematikan lampu saat keluar ruangan', 'Membuka pintu kulkas lama-lama'], ans: 1 },
+        { q: 'Sampah kulit buah dan daun kering dapat diolah menjadi...', opts: ['Plastik baru', 'Pupuk kompos', 'Baterai'], ans: 1 },
+        { q: 'Bencana yang terjadi akibat selokan tersumbat sampah saat hujan deras adalah...', opts: ['Banjir', 'Gempa bumi', 'Gunung meletus'], ans: 0 },
+        { q: 'Prinsip 3R yang berarti menggunakan kembali barang bekas adalah...', opts: ['Reduce', 'Reuse', 'Recycle'], ans: 1 }
+      ];
+      let qIdx = 0;
+      let score = 0;
+      let timer = 12;
+
+      function renderQ() {
+        clearGameTimers();
+        if (qIdx >= questions.length) {
+          renderGameResultScreen(arena, 2, score, 100, 'Game 3: Kuis Pahlawan Bumi');
+          return;
+        }
+        timer = 12;
+        const item = questions[qIdx];
+        arena.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-2xl font-title text-amber-600">⚡ Game 3: Kuis Pahlawan Bumi</h3>
+              <div class="flex items-center gap-2">
+                <span class="bg-amber-100 text-amber-800 font-title px-3.5 py-1.5 rounded-2xl">Skor: ${score}</span>
+                <span class="bg-rose-100 text-rose-700 font-title px-3.5 py-1.5 rounded-2xl">⏱️ <span id="g3-timer">${timer}</span>d</span>
+              </div>
+            </div>
+
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-3xl p-5">
+              <div class="text-xs font-extrabold text-sky-600 mb-1">Tantangan ${qIdx + 1} dari ${questions.length}</div>
+              <p class="text-lg sm:text-xl font-bold text-slate-800">${item.q}</p>
+            </div>
+
+            <div class="grid gap-3">
+              ${item.opts.map((o, i) => `
+                <button onclick="answerGame3(${i})" class="btn-3d btn-white p-4 text-left text-base hover:bg-emerald-50 hover:border-emerald-400 flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-amber-400 text-slate-900 font-title flex items-center justify-center">${i + 1}</span>
+                  <span>${o}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        gameTimerInterval = setInterval(() => {
+          timer--;
+          const tEl = document.getElementById('g3-timer');
+          if (tEl) tEl.textContent = timer;
+          if (timer <= 0) {
+            playSFX('wrong');
+            qIdx++;
+            renderQ();
+          }
+        }, 1000);
+      }
+
+      window.answerGame3 = (chosen) => {
+        if (chosen === questions[qIdx].ans) {
+          playSFX('correct');
+          score += 20;
+        } else {
+          playSFX('wrong');
+        }
+        qIdx++;
+        renderQ();
+      };
+
+      renderQ();
+    }
+
+    // =========================================================================
+    // 12. MENU LKPD DIGITAL: "MISI KECILKU UNTUK MENYELAMATKAN BUMI"
+    // =========================================================================
+    function renderLKPDPage(container) {
+      const d = appState.lkpdData;
+      currentNarrationText = 'Lembar Kerja Peserta Didik Digital: Misi Kecilku untuk Menyelamatkan Bumi. Silakan isi identitas dirimu, amati gambar lingkungan, kelompokkan sampah, dan tuliskan solusi serta komitmen menjaga Bumi.';
+
+      container.innerHTML = `
+        <div class="page-enter space-y-5">
+          <!-- Toolbar Aksi LKPD -->
+          <div class="clay-card p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">📝</span>
+              <span class="font-title text-lg text-emerald-700">LKPD Digital Interaktif</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="speakText(currentNarrationText)" class="btn-3d btn-yellow px-3.5 py-2 text-sm"><i class="fas fa-volume-up mr-1"></i>Petunjuk Suara</button>
+              <button onclick="saveLKPD()" class="btn-3d btn-green px-4 py-2 text-sm"><i class="fas fa-save mr-1"></i>Simpan Jawaban</button>
+              <button onclick="window.print()" class="btn-3d btn-blue px-4 py-2 text-sm"><i class="fas fa-print mr-1"></i>Cetak / PDF</button>
+            </div>
+          </div>
+
+          <!-- Area LKPD yang Bisa Dicetak -->
+          <div id="lkpd-printable-area" class="clay-card p-5 sm:p-8 space-y-6">
+            <!-- Kop LKPD -->
+            <div class="text-center border-b-4 border-emerald-400 pb-4">
+              <div class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">UPTD SDN 2 SUKAMARGA • MATA PELAJARAN IPAS KELAS V (FASE C)</div>
+              <h2 class="text-2xl sm:text-3xl font-title text-slate-800 mt-1">🌍 MISI KECILKU UNTUK MENYELAMATKAN BUMI 🌍</h2>
+              <p class="text-sm text-slate-600 font-semibold mt-1">Tujuan Pembelajaran: Peserta didik mampu mengidentifikasi permasalahan lingkungan, mengelompokkan jenis sampah, dan merumuskan solusi pelestarian Bumi.</p>
+            </div>
+
+            <!-- Identitas Siswa -->
+            <div class="grid sm:grid-cols-3 gap-4 bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-200">
+              <div>
+                <label class="block text-xs font-extrabold text-emerald-800 mb-1">Nama Siswa:</label>
+                <input id="lkpd-nama" type="text" value="${d.nama}" placeholder="Ketik nama lengkapmu..." class="w-full px-3 py-2 rounded-xl border-2 border-emerald-300 bg-white font-bold text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-emerald-800 mb-1">Kelas:</label>
+                <input id="lkpd-kelas" type="text" value="${d.kelas}" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-300 bg-white font-bold text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-emerald-800 mb-1">Tanggal:</label>
+                <input id="lkpd-tanggal" type="date" value="${d.tanggal}" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-300 bg-white font-bold text-sm">
+              </div>
+            </div>
+
+            <!-- Aktivitas 1: Mengamati Gambar & Identifikasi Masalah -->
+            <div class="space-y-3">
+              <h3 class="font-title text-xl text-sky-700">🔍 Aktivitas 1: Mengamati Gambar & Identifikasi Permasalahan Lingkungan</h3>
+              <div class="grid md:grid-cols-12 gap-4 items-center bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                <div class="md:col-span-5">
+                  <svg viewBox="0 0 300 170" class="w-full rounded-xl bg-white p-2 border border-sky-200">
+                    <rect width="300" height="80" fill="#d6eaf8"/>
+                    <text x="25" y="55" font-size="34">🪵🪵</text>
+                    <text x="195" y="50" font-size="30">🏭💨</text>
+                    <rect y="80" width="300" height="90" fill="#7f8c8d"/>
+                    <text x="30" y="130" font-size="28">🧴🛍️🥫</text>
+                    <text x="180" y="135" font-size="28">☠️🐟</text>
+                  </svg>
+                </div>
+                <div class="md:col-span-7 space-y-2.5">
+                  <p class="text-sm font-bold text-slate-700">Perhatikan ilustrasi di samping! Tuliskan 2 permasalahan lingkungan yang kamu temukan:</p>
+                  <input id="lkpd-masalah1" type="text" value="${d.masalah1}" placeholder="Masalah 1: Contohnya pencemaran sungai oleh sampah..." class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-sm font-semibold">
+                  <input id="lkpd-masalah2" type="text" value="${d.masalah2}" placeholder="Masalah 2: Contohnya penebangan pohon / asap pabrik..." class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 bg-white text-sm font-semibold">
+                </div>
+              </div>
+            </div>
+
+            <!-- Aktivitas 2: Mengelompokkan Sampah -->
+            <div class="space-y-3">
+              <h3 class="font-title text-xl text-emerald-700">♻️ Aktivitas 2: Mengelompokkan Sampah di Sekitar Kita</h3>
+              <p class="text-sm font-semibold text-slate-600">Kelompokkan benda berikut ke kolom yang tepat: <em>Daun kering, Botol plastik, Popok bekas, Kulit pisang, Kaleng minuman, Tisu kotor</em>.</p>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="bg-emerald-50 p-3.5 rounded-2xl border-2 border-emerald-300">
+                  <label class="block font-title text-emerald-800 mb-1">🍂 Sampah Organik</label>
+                  <textarea id="lkpd-organik" rows="2" placeholder="Ketik contoh sampah organik..." class="w-full p-2 rounded-xl border border-emerald-300 bg-white text-sm font-semibold">${d.sampahOrganik}</textarea>
+                </div>
+                <div class="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-300">
+                  <label class="block font-title text-amber-800 mb-1">🧴 Sampah Anorganik</label>
+                  <textarea id="lkpd-anorganik" rows="2" placeholder="Ketik contoh sampah anorganik..." class="w-full p-2 rounded-xl border border-amber-300 bg-white text-sm font-semibold">${d.sampahAnorganik}</textarea>
+                </div>
+                <div class="bg-rose-50 p-3.5 rounded-2xl border-2 border-rose-300">
+                  <label class="block font-title text-rose-800 mb-1">🩹 Sampah Residu</label>
+                  <textarea id="lkpd-residu" rows="2" placeholder="Ketik contoh sampah residu..." class="w-full p-2 rounded-xl border border-rose-300 bg-white text-sm font-semibold">${d.sampahResidu}</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Aktivitas 3 & 4: Solusi & Komitmen -->
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200">
+                <h3 class="font-title text-lg text-amber-800 mb-1">💡 Aktivitas 3: Solusi Menjaga Lingkungan</h3>
+                <p class="text-xs text-slate-600 font-semibold mb-2">Tuliskan ide atau solusi untuk mencegah banjir dan mengurangi sampah plastik di sekolah:</p>
+                <textarea id="lkpd-solusi" rows="3" placeholder="Tuliskan solusimu di sini..." class="w-full p-2.5 rounded-xl border-2 border-amber-300 bg-white text-sm font-semibold">${d.solusi}</textarea>
+              </div>
+              <div class="bg-teal-50 p-4 rounded-2xl border-2 border-teal-200">
+                <h3 class="font-title text-lg text-teal-800 mb-1">🤝 Aktivitas 4: Refleksi & Komitmen Pahlawan Bumi</h3>
+                <p class="text-xs text-slate-600 font-semibold mb-2">Tuliskan janji/komitmen kecil yang akan kamu lakukan mulai hari ini untuk menyayangi Bumi:</p>
+                <textarea id="lkpd-komitmen" rows="3" placeholder="Saya berjanji akan..." class="w-full p-2.5 rounded-xl border-2 border-teal-300 bg-white text-sm font-semibold">${d.komitmen}</textarea>
+              </div>
+            </div>
+
+            <!-- Kotak Ringkasan Hasil Pekerjaan Siswa -->
+            <div id="lkpd-preview-box" class="${appState.progress.lkpdCompleted ? '' : 'hidden'} bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-5 space-y-2">
+              <div class="font-title text-emerald-800 text-lg">🏅 Ringkasan Hasil Pekerjaan LKPD Siswa</div>
+              <div class="grid sm:grid-cols-3 gap-2 text-xs sm:text-sm bg-white p-3 rounded-xl border border-emerald-200">
+                <div><strong>Nama:</strong> ${d.nama || '-'}</div>
+                <div><strong>Kelas:</strong> ${d.kelas || '-'}</div>
+                <div><strong>Tanggal:</strong> ${d.tanggal || '-'}</div>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-700 bg-white p-3.5 rounded-xl border border-emerald-200 space-y-1.5">
+                <p><strong>1. Permasalahan Lingkungan Ditemukan:</strong> ${d.masalah1 || '-'} ${d.masalah2 ? '; ' + d.masalah2 : ''}</p>
+                <p><strong>2. Pengelompokan Sampah:</strong> Organik (${d.sampahOrganik || '-'}) | Anorganik (${d.sampahAnorganik || '-'}) | Residu (${d.sampahResidu || '-'})</p>
+                <p><strong>3. Solusi Menjaga Lingkungan:</strong> ${d.solusi || '-'}</p>
+                <p><strong>4. Komitmen Pahlawan Bumi:</strong> ${d.komitmen || '-'}</p>
+              </div>
+              <p class="text-xs font-bold text-emerald-700 pt-1">Status: Tersimpan otomatis. Klik tombol <strong>Cetak / PDF</strong> di atas untuk mencetak lembar kerja ini.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveLKPD() {
+      const nama = document.getElementById('lkpd-nama').value.trim();
+      const kelas = document.getElementById('lkpd-kelas').value.trim();
+      const tanggal = document.getElementById('lkpd-tanggal').value;
+      const masalah1 = document.getElementById('lkpd-masalah1').value.trim();
+      const masalah2 = document.getElementById('lkpd-masalah2').value.trim();
+      const sampahOrganik = document.getElementById('lkpd-organik').value.trim();
+      const sampahAnorganik = document.getElementById('lkpd-anorganik').value.trim();
+      const sampahResidu = document.getElementById('lkpd-residu').value.trim();
+      const solusi = document.getElementById('lkpd-solusi').value.trim();
+      const komitmen = document.getElementById('lkpd-komitmen').value.trim();
+
+      if (!nama || !masalah1 || !solusi || !komitmen) {
+        playSFX('wrong');
+        showModal('Lengkapi LKPD Dulu', 'Pastikan Nama Siswa, Identifikasi Masalah, Solusi, dan Komitmen sudah diisi sebelum menyimpan ya!', '📝');
+        return;
+      }
+
+      appState.lkpdData = { nama, kelas, tanggal, masalah1, masalah2, sampahOrganik, sampahAnorganik, sampahResidu, solusi, komitmen };
+      appState.progress.lkpdCompleted = true;
+      saveProgress();
+      playSFX('win');
+      showModal('LKPD Berhasil Disimpan!', `Terima kasih ${nama}! Hasil pekerjaan Misi Kecilku untuk Menyelamatkan Bumi telah tersimpan.`, '🌍');
+      renderLKPDPage(document.getElementById('app-container'));
+    }
+
+    // =========================================================================
+    // 13. MENU EVALUASI (20 SOAL OTOMATIS + PEMBAHASAN + PREDIKAT)
+    // =========================================================================
+    let evalState = {
+      currentQ: 0,
+      userAnswers: new Array(EVALUASI_QUESTIONS.length).fill(null),
+      submitted: false
+    };
+
+    function renderEvaluasiPage(container) {
+      if (evalState.submitted) {
+        renderEvaluasiResult(container);
+        return;
+      }
+
+      const qIdx = evalState.currentQ;
+      const q = EVALUASI_QUESTIONS[qIdx];
+      const answeredCount = evalState.userAnswers.filter(a => a !== null).length;
+      const typeLabel = q.type === 'pg' ? 'Pilihan Ganda (1–10)' : q.type === 'bs' ? 'Benar atau Salah (11–15)' : 'Menjodohkan (16–20)';
+      currentNarrationText = `Soal nomor ${qIdx + 1}. ${q.question}`;
+
+      container.innerHTML = `
+        <div class="page-enter space-y-5">
+          <!-- Header Evaluasi & Navigasi Nomor Soal -->
+          <div class="clay-card p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-title text-indigo-700"><i class="fas fa-award mr-2"></i>Evaluasi Akhir: Sayangi Bumi</h2>
+                <p class="text-xs sm:text-sm font-bold text-slate-500">Terjawab: ${answeredCount} dari 20 Soal • Masing-masing soal bernilai 5 poin</p>
+              </div>
+              <button onclick="speakText(currentNarrationText)" class="btn-3d btn-yellow px-3.5 py-2 text-sm"><i class="fas fa-volume-up mr-1"></i>Bacakan Soal</button>
+            </div>
+
+            <!-- Grid 20 Nomor Soal -->
+            <div class="grid grid-cols-10 gap-1.5">
+              ${EVALUASI_QUESTIONS.map((_, i) => `
+                <button onclick="goToEvalQuestion(${i})" class="py-1.5 rounded-xl font-title text-xs sm:text-sm border-2 transition-all ${
+                  i === qIdx
+                    ? 'bg-indigo-600 text-white border-indigo-700 scale-105'
+                    : evalState.userAnswers[i] !== null
+                      ? 'bg-emerald-100 text-emerald-800 border-emerald-400'
+                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                }">
+                  ${i + 1}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Kartu Soal Aktif -->
+          <div class="clay-card p-5 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="bg-indigo-100 text-indigo-800 font-extrabold text-xs px-3 py-1 rounded-full">${typeLabel}</span>
+              <span class="font-title text-slate-500">Soal ${qIdx + 1} / 20</span>
+            </div>
+
+            <p class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">${q.question}</p>
+
+            <!-- Opsi Jawaban -->
+            <div class="grid gap-3">
+              ${q.options.map((opt, optIdx) => {
+                const isSelected = evalState.userAnswers[qIdx] === optIdx;
+                const badgeText = q.type === 'pg' ? String.fromCharCode(65 + optIdx) : q.type === 'bs' ? (optIdx === 0 ? '✓' : '✕') : `${optIdx + 1}`;
+                return `
+                  <button onclick="selectEvalOption(${optIdx})" class="p-4 rounded-2xl text-left border-3 font-bold transition-all flex items-center gap-3.5 ${
+                    isSelected
+                      ? 'bg-indigo-50 border-indigo-500 text-indigo-900 shadow-md scale-[1.01]'
+                      : 'bg-white border-slate-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
+                  }">
+                    <span class="w-9 h-9 rounded-xl flex items-center justify-center font-title text-base shrink-0 ${
+                      isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
+                    }">${badgeText}</span>
+                    <span class="text-sm sm:text-base">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Navigasi Soal -->
+            <div class="pt-4 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="goToEvalQuestion(${Math.max(0, qIdx - 1)})" ${qIdx === 0 ? 'disabled' : ''} class="btn-3d btn-white px-5 py-3 text-sm sm:text-base disabled:opacity-40">
+                <i class="fas fa-arrow-left mr-1"></i> Sebelumnya
+              </button>
+
+              ${qIdx < EVALUASI_QUESTIONS.length - 1 ? `
+                <button onclick="goToEvalQuestion(${qIdx + 1})" class="btn-3d btn-blue px-6 py-3 text-sm sm:text-base">
+                  Soal Berikutnya <i class="fas fa-arrow-right ml-1"></i>
+                </button>
+              ` : `
+                <button onclick="submitEvaluasi()" class="btn-3d btn-green px-7 py-3 text-base sm:text-lg">
+                  <i class="fas fa-check-double mr-2"></i>Selesai & Lihat Nilai
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function goToEvalQuestion(idx) {
+      playSFX('click');
+      evalState.currentQ = idx;
+      renderEvaluasiPage(document.getElementById('app-container'));
+    }
+
+    function selectEvalOption(optIdx) {
+      playSFX('click');
+      evalState.userAnswers[evalState.currentQ] = optIdx;
+      renderEvaluasiPage(document.getElementById('app-container'));
+    }
+
+    function submitEvaluasi() {
+      const unanswered = evalState.userAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        playSFX('wrong');
+        showModal('Masih Ada Soal Kosong', `Masih ada ${unanswered} soal yang belum dijawab. Yuk periksa nomor soal yang masih berwarna putih di bagian atas!`, '🧐');
+        return;
+      }
+      evalState.submitted = true;
+      renderEvaluasiResult(document.getElementById('app-container'));
+    }
+
+    function renderEvaluasiResult(container) {
+      let correctCount = 0;
+      EVALUASI_QUESTIONS.forEach((q, i) => {
+        if (evalState.userAnswers[i] === q.correct) correctCount++;
+      });
+
+      const finalScore = correctCount * 5;
+      appState.progress.evaluasiScore = finalScore;
+      saveProgress();
+      playSFX('win');
+
+      let predikat = '';
+      let badgeColor = '';
+      let motivasi = '';
+
+      if (finalScore >= 85) {
+        predikat = 'SANGAT BAIK (A)';
+        badgeColor = 'bg-emerald-500 text-white';
+        motivasi = 'Luar biasa! Kamu sangat memahami cara menjaga dan melestarikan Bumi. Terus terapkan dalam kehidupan sehari-hari!';
+      } else if (finalScore >= 70) {
+        predikat = 'BAIK (B)';
+        badgeColor = 'bg-sky-500 text-white';
+        motivasi = 'Bagus sekali! Pemahamanmu tentang Sayangi Bumi sudah baik. Baca kembali pembahasan di bawah agar makin sempurna!';
+      } else if (finalScore >= 55) {
+        predikat = 'CUKUP (C)';
+        badgeColor = 'bg-amber-400 text-slate-900';
+        motivasi = 'Cukup baik! Ayo pelajari kembali menu Materi dan Simulasi lalu coba ulangi evaluasi untuk meraih nilai terbaik!';
+      } else {
+        predikat = 'PERLU BIMBINGAN (D)';
+        badgeColor = 'bg-rose-500 text-white';
+        motivasi = 'Jangan menyerah! Baca kembali 7 submateri Sayangi Bumi dengan saksama, lalu coba kerjakan evaluasi lagi ya!';
+      }
+
+      speakText(`Evaluasi selesai! Nilai akhir kamu adalah ${finalScore}, dengan predikat ${predikat}. ${motivasi}`, false);
+
+      container.innerHTML = `
+        <div class="page-enter space-y-6">
+          <!-- Kartu Nilai Akhir -->
+          <div class="clay-card p-6 sm:p-8 text-center bg-gradient-to-b from-white to-emerald-50 space-y-4">
+            <div class="text-6xl animate-bounce">🏆🌍✨</div>
+            <h2 class="text-3xl font-title text-slate-800">Hasil Evaluasi Pembelajaran</h2>
+            <div class="inline-block px-5 py-1.5 rounded-full font-title text-base ${badgeColor}">
+              Predikat: ${predikat}
+            </div>
+            <div class="max-w-xs mx-auto bg-white rounded-3xl p-5 border-4 border-emerald-400 shadow-md">
+              <div class="text-xs font-extrabold text-slate-400 uppercase">Nilai Akhir (Skala 0–100)</div>
+              <div class="text-6xl font-title text-emerald-600 my-1">${finalScore}</div>
+              <div class="text-sm font-bold text-slate-600">Benar ${correctCount} dari 20 Soal</div>
+            </div>
+            <p class="font-bold text-slate-700 max-w-xl mx-auto text-base sm:text-lg">${motivasi}</p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="resetEvaluasi()" class="btn-3d btn-green px-6 py-3 text-base">
+                <i class="fas fa-redo mr-2"></i>Ulangi Evaluasi
+              </button>
+              <button onclick="navigateTo('menu')" class="btn-3d btn-blue px-6 py-3 text-base">
+                <i class="fas fa-th-large mr-2"></i>Kembali ke Menu
+              </button>
+            </div>
+          </div>
+
+          <!-- Pembahasan Lengkap 20 Soal -->
+          <div class="clay-card p-5 sm:p-7 space-y-4">
+            <h3 class="text-2xl font-title text-indigo-700"><i class="fas fa-book-reader mr-2"></i>Pembahasan Jawaban</h3>
+            <div class="space-y-3">
+              ${EVALUASI_QUESTIONS.map((q, i) => {
+                const userAns = evalState.userAnswers[i];
+                const isRight = userAns === q.correct;
+                return `
+                  <div class="p-4 rounded-2xl border-2 ${isRight ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'}">
+                    <div class="flex items-start justify-between gap-2">
+                      <p class="font-bold text-slate-800 text-sm sm:text-base">${i + 1}. ${q.question}</p>
+                      <span class="shrink-0 font-extrabold text-xs px-2.5 py-1 rounded-full ${isRight ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
+                        ${isRight ? 'Benar (+5)' : 'Salah (0)'}
+                      </span>
+                    </div>
+                    <div class="mt-2 text-xs sm:text-sm space-y-1">
+                      <div class="font-bold ${isRight ? 'text-emerald-800' : 'text-rose-800'}">
+                        Jawabanmu: ${q.options[userAns]}
+                      </div>
+                      ${!isRight ? `<div class="font-bold text-emerald-800">Kunci Jawaban: ${q.options[q.correct]}</div>` : ''}
+                      <div class="text-slate-600 bg-white/80 p-2 rounded-xl mt-1">
+                        <strong>Pembahasan:</strong> ${q.explanation}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetEvaluasi() {
+      playSFX('click');
+      evalState = {
+        currentQ: 0,
+        userAnswers: new Array(EVALUASI_QUESTIONS.length).fill(null),
+        submitted: false
+      };
+      renderEvaluasiPage(document.getElementById('app-container'));
+    }
+
+    // =========================================================================
+    // 14. MENU PENGEMBANG & MENU PETUNJUK PENGGUNAAN
+    // =========================================================================
+    function renderPengembangPage(container) {
+      currentNarrationText = 'Profil Pengembang Media Pembelajaran Interaktif Sayangi Bumi. Dikembangkan oleh Ibu Awalul Maarifatun Khasanah, S.Pd., Guru Kelas Lima UPTD SDN 2 Sukamarga.';
+
+      container.innerHTML = `
+        <div class="page-enter max-w-4xl mx-auto">
+          <div class="clay-card p-6 sm:p-10 text-center space-y-6 bg-gradient-to-b from-white via-emerald-50/40 to-sky-50">
+            <div class="inline-block bg-emerald-100 text-emerald-800 font-extrabold px-4 py-1.5 rounded-full text-xs sm:text-sm">
+              👩‍🏫 PROFIL PENGEMBANG MEDIA PEMBELAJARAN
+            </div>
+
+            <!-- Ilustrasi Avatar Guru Ramah -->
+            <div class="w-36 h-36 mx-auto rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 p-1.5 shadow-xl">
+              <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-7xl">
+                👩‍🏫
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <h2 class="text-2xl sm:text-4xl font-title text-slate-800">AWALUL MAARIFATUN KHASANAH, S.Pd.</h2>
+              <p class="text-lg sm:text-xl font-title text-emerald-700">Guru Kelas V</p>
+              <p class="text-base sm:text-lg font-extrabold text-sky-700"><i class="fas fa-school mr-2"></i>UPTD SDN 2 SUKAMARGA</p>
+            </div>
+
+            <div class="bg-white border-2 border-emerald-200 rounded-3xl p-5 sm:p-6 max-w-2xl mx-auto text-slate-700 leading-relaxed font-semibold text-sm sm:text-base shadow-sm">
+              <p>
+                "Media pembelajaran interaktif <strong>SAYANGI BUMI</strong> ini dikembangkan untuk membantu peserta didik kelas V Sekolah Dasar memahami pentingnya menjaga dan melestarikan lingkungan melalui pembelajaran interaktif yang menyenangkan, kontekstual, dan bermakna sesuai semangat Kurikulum Merdeka."
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-sm">
+              <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
+                <div class="font-title text-emerald-800">Mata Pelajaran</div>
+                <div class="font-bold text-slate-700">IPAS (Fase C)</div>
+              </div>
+              <div class="bg-sky-50 p-3.5 rounded-2xl border border-sky-200">
+                <div class="font-title text-sky-800">Topik Utama</div>
+                <div class="font-bold text-slate-700">Sayangi Bumi</div>
+              </div>
+              <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200">
+                <div class="font-title text-amber-800">Satuan Pendidikan</div>
+                <div class="font-bold text-slate-700">UPTD SDN 2 Sukamarga</div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex justify-center gap-3">
+              <button onclick="speakText(currentNarrationText)" class="btn-3d btn-yellow px-5 py-3 text-base">
+                <i class="fas fa-volume-up mr-2"></i>Bacakan Profil
+              </button>
+              <button onclick="navigateTo('menu')" class="btn-3d btn-green px-6 py-3 text-base">
+                <i class="fas fa-th-large mr-2"></i>Kembali ke Menu
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPetunjukPage(container) {
+      currentNarrationText = 'Petunjuk Penggunaan Media Pembelajaran Interaktif Sayangi Bumi. Gunakan tombol Menu Utama untuk memilih delapan menu belajar. Klik tombol Baca Suara di bagian atas kapan saja untuk mendengarkan narasi pembelajaran dalam Bahasa Indonesia.';
+
+      const guides = [
+        { icon: '📚', title: '1. Menu Materi', desc: 'Pelajari 7 submateri tentang Bumi dan lingkungan. Klik tombol "Bacakan Materi" untuk mendengar penjelasan suara, lalu kerjakan kuis singkat di bagian bawah.' },
+        { icon: '🧪', title: '2. Menu Simulasi', desc: 'Lakukan 4 simulasi interaktif (Memilah Sampah, Pencemaran Air, Penebangan Pohon, dan Penghijauan) dengan mengeklik atau menyeret objek.' },
+        { icon: '🔬', title: '3. Menu Praktikum', desc: 'Ikuti 3 panduan praktikum nyata lengkap dengan alat bahan, langkah kerja, tabel pengamatan, dan kolom refleksi yang bisa disimpan.' },
+        { icon: '🎮', title: '4. Menu Game', desc: 'Bermain sambil belajar melalui 3 permainan edukatif: Bersihkan Bumi, Pilah Sampah Drag & Drop, dan Kuis Pahlawan Bumi.' },
+        { icon: '📝', title: '5. Menu LKPD', desc: 'Kerjakan LKPD digital "Misi Kecilku untuk Menyelamatkan Bumi", simpan hasil pekerjaanmu, dan cetak jika diperlukan.' },
+        { icon: '🏆', title: '6. Menu Evaluasi', desc: 'Uji pemahamanmu dengan 20 soal (Pilihan Ganda, Benar/Salah, dan Menjodohkan) yang dinilai secara otomatis lengkap dengan pembahasannya.' },
+        { icon: '🔊', title: '7. Kontrol Audio & Musik', desc: 'Gunakan tombol "Baca Suara" di bagian atas layar untuk mendengarkan narasi materi, serta tombol "Musik" untuk menyalakan atau mematikan musik latar ceria.' },
+        { icon: '⭐', title: '8. Penyimpanan Progres Otomatis', desc: 'Setiap materi yang dibaca, simulasi yang dicoba, skor game, dan nilai evaluasi akan tersimpan otomatis di perangkatmu!' }
+      ];
+
+      container.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="clay-card p-6 bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-900 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="text-5xl">🧭</span>
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-title">Petunjuk Penggunaan MPI</h2>
+                <p class="font-bold text-sm sm:text-base text-slate-800">Panduan mudah menjelajahi Media Pembelajaran Interaktif Sayangi Bumi</p>
+              </div>
+            </div>
+            <button onclick="speakText(currentNarrationText)" class="btn-3d btn-blue px-4 py-2.5 text-sm">
+              <i class="fas fa-volume-up mr-1"></i>Dengarkan Panduan
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            ${guides.map(g => `
+              <div class="clay-card p-5 flex items-start gap-4">
+                <div class="text-4xl shrink-0 bg-emerald-50 p-3 rounded-2xl border border-emerald-200">${g.icon}</div>
+                <div>
+                  <h3 class="font-title text-lg text-emerald-800">${g.title}</h3>
+                  <p class="text-sm text-slate-600 font-semibold mt-1 leading-relaxed">${g.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="text-center pt-2">
+            <button onclick="navigateTo('menu')" class="btn-3d btn-green px-8 py-4 text-lg">
+              <i class="fas fa-rocket mr-2"></i>Siap Belajar! Ke Menu Utama
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 15. INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.onload = function () {
+      loadProgress();
+      renderCurrentPage();
+    };
+  </script>
+</body>
+</html>
